@@ -351,16 +351,20 @@ Each query starts from the original PA. State IDs and the solver's initial choic
 Check the move labels before selecting an option. For example, the state
 at `s6` is called `GS_2` in the last diagram.
 
+### Original port automaton for payoff (1, 0, 0)
+
+![Equilibrium play stays in s1. Deviations by A2 or A3 reach GS_0 at s3, where the prescribed response leads to s4.](docs/multipunish/original-100.svg)
+
+The blue path follows `(a, a, a)` from `s0` to `s1` and stays there. Only A1 wins.
+The two moves on the dashed arrow from `HS_0` represent separate deviations
+by A2 and A3. Both reach `GS_0` (`s3`), where the prescribed response
+`(a, a, a)` leads to `s4` and both agents still lose.
+[Original DOT for (1, 0, 0)](docs/multipunish/original-100.dot)
+
 ### Unsuccessful punishment query
 
-For **(0, 1, 1)**, the only alternative punishment move in the illustrated
-PA is at `s6`. Both destinations keep A1 from winning. To see a punishment
-query fail, use the same game with payoff **(1, 0, 0)**.
-
-In the [original PA for (1, 0, 0)](docs/multipunish/original-100.dot),
-the opening move `(a, a, a)` leads to `s1` forever. Only A1 wins.
-If play reaches `s3` after a deviation, the original response `(a, a, a)`
-leads to `s4`, where both A2 and A3 still lose.
+For **(0, 1, 1)**, both responses at `s6` keep A1 from winning.
+For **(1, 0, 0)**, consider the response at `GS_0` in the diagram above.
 
 **What if the response at `s3` were `(b, b, a)`?** This move leads to the
 absorbing state `s5`. Either losing agent could then profit by changing only
