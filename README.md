@@ -39,7 +39,7 @@ The IAL 2026 work establishes a structural determinism result for this connector
 
 The same work defines an interactive contrastive query: given a state and an alternative move, ask why the synthesized connector chooses its main move rather than that alternative. The query checks whether the alternative can be substituted while preserving the target payoff and rationality constraints, reusing intermediate synthesis results.
 
-This fork implements [Algorithm 3](#algorithm-3) through the `--query` option.
+This fork implements [interactive queries](#interactive-queries) through the `--query` option.
 CGES does not currently integrate with live LLM agents.
 
 ## Features
@@ -60,7 +60,7 @@ CGES does not currently integrate with live LLM agents.
   - Exports concurrent, history, suspect, and solution structures in DOT format.
   - Provides output and memory-related options for solution processing.
 
-- **Interactive queries (Algorithm 3)**
+- **Interactive queries**
   - Tests alternative moves at equilibrium and punishment states for the same payoff.
   - Saves each successful result separately so you can compare it with the original PA.
 
@@ -138,7 +138,7 @@ docker run --rm cges --game data/test/query.json
 --memory            Conserve memory by not storing solutions
 ```
 
-## Algorithm 3
+## Interactive queries
 
 Can CGES still find a Nash equilibrium with the same payoff if the main move
 at a particular PA state is restricted to a chosen alternative? Start with
@@ -161,7 +161,7 @@ to standard error. Bold edges in the diagram mark the main moves.
 
 Each query starts from the original solution for that payoff. You can also
 try [forte-fig1.json](data/models/forte-fig1.json) or
-[multipunish.json](data/models/multipunish.json) by changing the game path.
+[the Multipunish example](#multipunish-worked-example) by changing the game path.
 Use the IDs and choices printed for that model. Query mode retains solutions
 even when `--memory` is set.
 
@@ -212,6 +212,59 @@ an equilibrium, using both `GRAPH_SEARCH` and `BMC`.
 ```bash
 python3 src/test/query.py build/install/cges/bin/cges
 ```
+
+## Multipunish worked example
+
+In [multipunish.json](data/models/multipunish.json), two different opening
+moves reach the same state. Can we switch between them? Independently, can
+we change the response to a deviation? Both queries succeed with **payoff
+(0, 1, 1)**. Moves and payoffs use agent order **(A1, A2, A3)**.
+
+Each box shows the PA state ID above its game state. Blue boxes form the
+equilibrium path. The dashed edge shows a deviation into the amber punishment
+branch. A thick green arrow marks the requested move in each result.
+The diagrams retain all transitions. The linked DOT files include the full
+automaton labels.
+
+### Original port automaton
+
+![Original PA with equilibrium path s0 to s3 to s5 and punishment path s6 to s7](docs/multipunish/original.svg)
+
+The equilibrium play reaches `s5` and stays there. This satisfies the objectives
+of A2 and A3. A1 needs the play to settle in `s1`, so A1 loses. If A1 deviates
+at `s3` by playing `a` instead of `b`, the play reaches `s6` and then `s7`.
+[Original DOT](docs/multipunish/original.dot)
+
+### Equilibrium query
+
+![The opening move at HS_0 changes to (a, a, b) and still reaches s3](docs/multipunish/equilibrium.svg)
+
+At `HS_0` (`s0`), replace `(a, b, a)` with `(a, a, b)`. Both moves lead to
+`s3`, so the equilibrium still settles in `s5`. The punishment response
+still leads to `s7`. [Equilibrium query DOT](docs/multipunish/equilibrium.dot)
+
+### Punishment query
+
+![The original opening move is restored and the response at s6 now leads to s8](docs/multipunish/punishment.svg)
+
+Start again from the original PA. At `GS_1` (`s6`), replace `(a, a, a)`
+with `(a, a, b)`. The response now leads to `s8` instead of `s7`. Neither
+state lets A1 reach `s1`, so the deviation still gives A1 no benefit.
+The original opening move `(a, b, a)` remains in place. The payoff describes
+equilibrium play, which still settles in `s5`.
+[Punishment query DOT](docs/multipunish/punishment.dot)
+
+### Try both queries
+
+```bash
+cges --game data/models/multipunish.json --query results
+```
+
+Enter `next` until CGES prints `[A1:L,A2:W,A3:W]`. In the run shown here,
+we entered `HS_0` then `2`, followed by `GS_1` then `1`. Both selections refer
+to the original PA. State IDs and the solver's initial choices can vary.
+Check the move labels before selecting an option. For example, the state
+at `s6` is called `GS_2` in the last diagram.
 
 ## Performance
 

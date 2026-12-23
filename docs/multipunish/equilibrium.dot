@@ -1,0 +1,15 @@
+digraph {
+HS_1 [shape=record,xlabel=HS_1,label="{s3|A1: FGs1|A2: (FGs5 \| FGs7)|A3: (FGs2 \| FGs5)|(FGs5 & GF!s1)}"]
+HS_2 [shape=record,xlabel=HS_2,label="{s5|A1: FGs1|A2: (FGs5 \| FGs7)|A3: (FGs2 \| FGs5)|(FGs5 & GF!s1)}"]
+HS_0 [shape=record,xlabel=HS_0,label="{s0|A1: FGs1|A2: (FGs5 \| FGs7)|A3: (FGs2 \| FGs5)|(FGs5 & GF!s1)}"]
+HS_3 [shape=record,xlabel=HS_3,label="{s5|A1: FGs1|A2: (FGs5 \| FGs7)|A3: (FGs2 \| FGs5)|<[], [GF!p0]> [GWR=Gp2, FUM=RoundRobinState\{index=0, state=F!p0\}]}"]
+GS_1 [shape=record,xlabel=GS_1,style=dotted,label="{s6|A1: FGs1}|3"]
+GS_3 [shape=record,xlabel=GS_3,style=dotted,label="{s7|A1: FGs1}|0"]
+HS_1 -> HS_2 [label="b, b, a",penwidth=2];
+HS_1 -> GS_1 [style=dotted,label="a, b, a"];
+HS_2 -> HS_3 [label="a, a, a",penwidth=2];
+HS_0 -> HS_1 [label="a, a, b",penwidth=2];
+HS_3 -> HS_3 [label="a, a, a",penwidth=2];
+GS_1 -> GS_3 [label="a, a, a",penwidth=2]
+GS_3 -> GS_3 [label="a, a, a",penwidth=2]
+}
