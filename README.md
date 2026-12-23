@@ -220,6 +220,21 @@ moves reach the same state. Can we switch between them? Independently, can
 we change the response to a deviation? Both queries succeed with **payoff
 (0, 1, 1)**. Moves and payoffs use agent order **(A1, A2, A3)**.
 
+### Agent objectives in LTL
+
+In linear temporal logic, $\mathbf{F}$ means “eventually” and $\mathbf{G}$
+means “always”. Thus $\mathbf{F}\mathbf{G}\,p$ means that from some point
+onward, $p$ holds at every step. The symbol $\lor$ means “or”.
+
+| Agent | LTL objective | When the agent wins |
+| --- | --- | --- |
+| A1 | $\mathbf{F}\mathbf{G}\,s_1$ | Play eventually reaches `s1` and stays there forever. |
+| A2 | $(\mathbf{F}\mathbf{G}\,s_5) \lor (\mathbf{F}\mathbf{G}\,s_7)$ | Play eventually stays in `s5` forever or stays in `s7` forever. |
+| A3 | $(\mathbf{F}\mathbf{G}\,s_2) \lor (\mathbf{F}\mathbf{G}\,s_5)$ | Play eventually stays in `s2` forever or stays in `s5` forever. |
+
+Both A2 and A3 can win at `s5`. Once play settles there, A1 loses and
+the payoff is **(0, 1, 1)**.
+
 ### Concurrent game
 
 ![Multipunish game with nine states, two moves from s0 to s3 and two possible responses at s6](docs/multipunish/game.svg)
