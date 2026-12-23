@@ -312,15 +312,42 @@ agent's unilateral deviations with that agent's equilibrium payoff.
 
 [Punishment query DOT](docs/multipunish/punishment.dot)
 
-### Try both queries
+### Unsuccessful equilibrium query
+
+Can the agents open with `(a, a, a)` at `HS_0` and still achieve **(0, 1, 1)**?
+CGES reports the following result.
+
+```text
+No equilibrium for this payoff under the restriction
+```
+
+Every play starts at `HS_0` (game state `s0`), so the solver cannot avoid
+the queried state. The move `(a, a, a)` leads directly to `s1`, whose only
+outgoing transition is a self-loop. This forces the play `s0 → s1 → s1 → …`.
+
+A1 now satisfies its objective by staying in `s1`. A2 can never reach `s5`
+or `s7`, and A3 can never reach `s2` or `s5`. The resulting payoff is
+**(1, 0, 0)**. No continuation or punishment strategy can restore the
+requested payoff, even when all agents follow the prescribed moves.
+This rules out a Nash equilibrium with **(0, 1, 1)** under this opening.
+CGES leaves the original PA intact and writes no new diagram.
+
+### Try all three queries
 
 ```bash
 cges --game data/models/multipunish.json --query results
 ```
 
 Enter `next` until CGES prints `[A1:L,A2:W,A3:W]`. In the run shown here,
-we entered `HS_0` then `2`, followed by `GS_1` then `1`. Both selections refer
-to the original PA. State IDs and the solver's initial choices can vary.
+the three independent queries use these inputs.
+
+| Query | Original state | Option | Requested move |
+| --- | --- | --- | --- |
+| Equilibrium | `HS_0` | `2` | `(a, a, b)` |
+| Punishment | `GS_1` | `1` | `(a, a, b)` |
+| Unsuccessful equilibrium | `HS_0` | `1` | `(a, a, a)` |
+
+Each query starts from the original PA. State IDs and the solver's initial choices can vary.
 Check the move labels before selecting an option. For example, the state
 at `s6` is called `GS_2` in the last diagram.
 
