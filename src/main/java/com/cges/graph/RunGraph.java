@@ -1,7 +1,9 @@
 package com.cges.graph;
 
 import com.cges.algorithm.DeviationSolver;
-import com.cges.algorithm.PunishmentStrategy;
+import com.cges.model.Move;
+import com.cges.model.Transition;
+import com.cges.parity.PriorityState;
 import com.cges.graph.HistoryGame.HistoryState;
 import com.cges.model.Agent;
 import com.cges.model.ConcurrentGame;
@@ -35,6 +37,7 @@ public final class RunGraph<S> {
     public record RunTransition<S>(RunState<S> successor, boolean accepting) {
     }
 
+    private final Map<RunState<S>, Move> forced;
     private final Automaton<Object, BuchiAcceptance> automaton;
     private final SuspectGame<S> suspectGame;
     private final Map<S, BitSet> labelCache = new HashMap<>();
@@ -44,6 +47,7 @@ public final class RunGraph<S> {
 
     @SuppressWarnings("unchecked")
     public RunGraph(SuspectGame<S> suspectGame, PayoffAssignment payoffAssignment) {
+        forced = Map.of();
         this.suspectGame = suspectGame;
         this.historyGame = suspectGame.historyGame();
         ConcurrentGame<S> concurrentGame = suspectGame.historyGame().concurrentGame();
@@ -67,6 +71,30 @@ public final class RunGraph<S> {
         deviationSolver = new DeviationSolver<>(suspectGame, payoffAssignment);
     }
 
+    private RunGraph(RunGraph<S> base, DeviationSolver<S> solver, Map<RunState<S>, Move> forced) {
+        suspectGame = base.suspectGame;
+        historyGame = base.historyGame;
+        automaton = base.automaton;
+        propositionIndex = base.propositionIndex;
+        deviationSolver = solver;
+        this.forced = forced;
+    }
+
+    public RunGraph<S> restrict(RunState<S> state, Move move) {
+        return new RunGraph<>(this, deviationSolver, Map.of(state, move));
+    }
+
+    public RunGraph<S> restrict(PriorityState<S> state, Move move) {
+        return new RunGraph<>(this, deviationSolver.restrict(state, move), Map.of());
+    }
+
+    public Stream<Transition<HistoryState<S>>> safeTransitions(RunState<S> state) {
+        Move required = forced.get(state);
+        return historyGame.transitions(state.historyState())
+                        .filter(t -> required == null || required.equals(t.move()))
+                        .filter(t -> deviationSolver.hasNoLosingDeviation(state.historyState(), t.move()));
+    }
+
     public Set<RunState<S>> initialStates() {
         HistoryState<S> initialState = historyGame.initialState();
         if (deviationSolver.movesWithoutLosingDeviation(initialState).findAny().isPresent()) {
@@ -76,7 +104,7 @@ public final class RunGraph<S> {
         return Set.of();
     }
 
-    public PunishmentStrategy<S> deviationStrategy() {
+    public DeviationSolver<S> deviationStrategy() {
         return deviationSolver;
     }
 
@@ -99,8 +127,7 @@ public final class RunGraph<S> {
         HistoryState<S> historyState = current.historyState();
         assert historyGame.transitions(historyState).findAny().isPresent()
                         : "No history successors in state %s".formatted(historyState);
-        return historyGame.transitions(historyState)
-                        .filter(t -> deviationSolver.hasNoLosingDeviation(historyState, t.move()))
+        return safeTransitions(current)
                         .flatMap(transition -> automatonEdges.stream()
                                         .map(edge -> new RunTransition<>(
                                                         new RunState<>(edge.successor(), transition.destination()),

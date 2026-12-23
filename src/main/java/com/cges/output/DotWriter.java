@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
-import org.checkerframework.checker.units.qual.A;
+
 import owl.bdd.BddSet;
 import owl.game.Game;
 import owl.ltl.BooleanConstant;
@@ -261,6 +261,17 @@ public final class DotWriter {
     }
 
     public static <S> void writeSolution(GameSolution<S> solution,ConcurrentGame<S> inputGame, PrintStream writer) {
+        writeIndexedSolution(solution, inputGame, writer);
+    }
+
+    public record PortStates<S>(Map<String, RunGraph.RunState<S>> runs,
+                    Map<String, PriorityState<S>> punishments) {
+    }
+
+    public static <S> PortStates<S> writeIndexedSolution(GameSolution<S> solution,
+                    ConcurrentGame<S> inputGame, PrintStream writer) {
+        var runs = new LinkedHashMap<String, RunGraph.RunState<S>>();
+        var punishments = new LinkedHashMap<String, PriorityState<S>>();
         var strategy = solution.strategy();
         var suspectGame = solution.suspectGame();
         var punishmentStrategy = solution.strategy().punishmentStrategy();
@@ -287,10 +298,18 @@ public final class DotWriter {
 
         Object2IntMap<RunGraph.RunState<S>> loopIds = new Object2IntOpenHashMap<>();
         loopIds.defaultReturnValue(-1);
-        loopStates.forEach(run -> loopIds.put(run, loopIds.size()));
+        lasso.states(false).distinct().forEach(run -> {
+            runs.put("HS_" + loopIds.size(), run);
+            loopIds.put(run, loopIds.size());
+        });
         Object2IntMap<PriorityState<S>> gameIds = new Object2IntOpenHashMap<>();
         gameIds.defaultReturnValue(-1);
-        reachableGameStates.forEach(game -> gameIds.put(game, gameIds.size()));
+        reachableGameStates.forEach(game -> {
+            if (game.isEve()) {
+                punishments.put("GS_" + gameIds.size(), game);
+            }
+            gameIds.put(game, gameIds.size());
+        });
 
         loopIds.forEach((runState, id) -> {
             HistoryState<S> historyState = runState.historyState();
@@ -308,7 +327,7 @@ public final class DotWriter {
                             Stream.of(DotFormatted.toRecordString(
                                     toDotString(runState.automatonState(), runGraph.automatonPropositions()))))
                     .collect(Collectors.joining("|", "{", "}"));
-            writer.append("HS_%d [shape=record,label=\"%s\"]\n".formatted(id, label));
+            writer.append("HS_%d [shape=record,xlabel=HS_%1$d,label=\"%s\"]\n".formatted(id, label));
         });
         var edgeStates = new HashSet<PriorityState<S>>();
         var idToState = new HashMap<Integer, PriorityState<S>>();
@@ -322,7 +341,7 @@ public final class DotWriter {
                                         toDotString(gameState.eve().historyState().goal(a),
                                                 atomicPropositions))))
                         .map(DotFormatted::toRecordString).collect(Collectors.joining("|", "{", "}"));
-                writer.append("GS_%d [shape=record,style=dotted,label=\"%s|%d\"]\n".formatted(id, eveState,
+                writer.append("GS_%d [shape=record,xlabel=GS_%1$d,style=dotted,label=\"%s|%d\"]\n".formatted(id, eveState,
                         gameState.priority()));
             } else {
                 edgeStates.add(gameState);
@@ -411,7 +430,7 @@ public final class DotWriter {
 						} else {
 						    move = transitions.isEmpty() ? "none" : String.join(", ", transitions);
 						}
-		                String style = isCompliant ? "" : "style=dotted";
+		                String style = isCompliant ? "penwidth=2" : "style=dotted";
 		               
 		                var label = "[label=\"%s\",%s]".formatted(move, style);
                         writer.append("GS_%d -> GS_%d %s\n"
@@ -421,6 +440,7 @@ public final class DotWriter {
             }
         });
 
-        writer.append("}");
+        writer.println("}");
+        return new PortStates<>(runs, punishments);
     }
 }

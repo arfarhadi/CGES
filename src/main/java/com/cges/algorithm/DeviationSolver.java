@@ -50,7 +50,7 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
                     .translation(EnumSet.of(Option.SIMPLIFY_AUTOMATON));
 
     private final SuspectGame<S> suspectGame;
-    private final OinkGameSolver solver = new OinkGameSolver();
+    private final OinkGameSolver solver;
     private final Map<Agent, Literal> agentLiterals;
     private final List<String> atomicPropositions;
     private final Set<Agent> losingAgents;
@@ -59,6 +59,7 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
 
     public DeviationSolver(SuspectGame<S> suspectGame, PayoffAssignment payoff) {
         this.suspectGame = suspectGame;
+        solver = new OinkGameSolver();
 
         HistoryGame<S> historyGame = suspectGame.historyGame();
         ConcurrentGame<S> concurrentGame = historyGame.concurrentGame();
@@ -91,6 +92,36 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
         }) : "Parity game solution is inconsistent";
     }
 
+    public Stream<Move> proposals(PriorityState<S> state) {
+        return parityGame.successors(state).map(next -> next.adam().move()).distinct();
+    }
+
+    public DeviationSolver<S> restrict(PriorityState<S> state, Move move) {
+        if (!state.isEve() || proposals(state).noneMatch(move::equals)) {
+            throw new IllegalArgumentException("Invalid Eve proposal");
+        }
+        return new DeviationSolver<>(this, state, move);
+    }
+
+    private DeviationSolver(DeviationSolver<S> base, PriorityState<S> target, Move move) {
+        suspectGame = base.suspectGame;
+        solver = base.solver;
+        agentLiterals = base.agentLiterals;
+        atomicPropositions = base.atomicPropositions;
+        losingAgents = base.losingAgents;
+        parityGame = base.parityGame;
+        paritySolution = solver.solve(new com.cges.parity.ParityGame<PriorityState<S>>() {
+            public Set<PriorityState<S>> states() { return parityGame.states(); }
+            public int priority(PriorityState<S> state) { return parityGame.priority(state); }
+            public Player owner(PriorityState<S> state) { return parityGame.owner(state); }
+
+            public Stream<PriorityState<S>> successors(PriorityState<S> state) {
+                var edges = parityGame.successors(state);
+                return target.equals(state) ? edges.filter(t -> move.equals(t.adam().move())) : edges;
+            }
+        });
+    }
+
     private LabelledFormula eveGoal(HistoryState<S> historyState) {
         return LabelledFormula.of(Disjunction
                         .of(losingAgents.stream().map(
@@ -104,10 +135,7 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
     }
 
     public boolean hasNoLosingDeviation(HistoryState<S> historyState, Move proposedMove) {
-        assert parityGame.deviationStates(historyState, proposedMove).map(paritySolution::winner)
-                        .collect(Collectors.toSet()).size() <= 1
-                        : parityGame.deviationStates(historyState, proposedMove)
-                                        .collect(Collectors.toMap(Function.identity(), paritySolution::winner));
+        // A local restriction can change the winner for only some product states.
         return parityGame.deviationStates(historyState, proposedMove).map(paritySolution::winner)
                         .allMatch(Player.ODD::equals);
     }

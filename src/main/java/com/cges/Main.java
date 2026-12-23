@@ -101,6 +101,9 @@ public final class Main implements Callable<Void> {
                     "--memory"}, description = "Conserve memory by not storing solutions (disables some other options)")
     private boolean memory = false;
 
+    @Option(names = "--query", description = "Interactively query alternative moves, writing DOT files in DIR", paramLabel = "DIR")
+    private java.nio.file.Path queryDirectory;
+
     static class GameSource {
         @Nullable
         @Option(names = "--game", description = "Source file in JSON format")
@@ -223,7 +226,7 @@ public final class Main implements Callable<Void> {
         }
         writeIfPresent(writeDotConcurrentGame, input.game, DotWriter::writeConcurrentGame);
 
-        if (memory) {
+        if (memory && queryDirectory == null) {
             Stopwatch overall = Stopwatch.createStarted();
             try (var stream = open(writeOutput)) {
                 var game = input.game;
@@ -241,6 +244,14 @@ public final class Main implements Callable<Void> {
             log.log(Level.INFO, () -> "Solving took %s overall".formatted(overall));
         } else {
             var solutionList = solve(input);
+            if (queryDirectory != null) {
+                var session = new QuerySession(queryDirectory, solver);
+                for (var solution : solutionList) {
+                    if (!session.explore(solution)) {
+                        break;
+                    }
+                }
+            }
             try (var stream = open(writeOutput)) {
                 for (GameSolution<?> solution : solutionList) {
                     stream.println(solution.assignment().format(input.game.agents()));

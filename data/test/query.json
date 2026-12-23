@@ -1,0 +1,28 @@
+{
+  "name": "query",
+  "type": "explicit",
+  "ap": ["p"],
+  "agents": {
+    "A": {"goal": "G p", "payoff": false, "actions": ["a", "b", "c"]}
+  },
+  "arena": {
+    "initial": "start",
+    "states": {
+      "start": {
+        "labels": [],
+        "transitions": [
+          {"actions": {"A": "a"}, "to": "start"},
+          {"actions": {"A": "b"}, "to": "start"},
+          {"actions": {"A": "c"}, "to": "other"}
+        ]
+      },
+      "other": {
+        "labels": ["p"],
+        "transitions": [
+          {"actions": {"A": "a"}, "to": "other"},
+          {"actions": {"A": "b"}, "to": "other"}
+        ]
+      }
+    }
+  }
+}

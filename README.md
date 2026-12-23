@@ -178,3 +178,30 @@ For questions about CGES and the associated research, contact:
 ---
 
 Last updated: 2026-12-10
+
+## Algorithm 3 — contrastive queries
+
+Build with `./gradlew installDist` and put Oink on PATH. From the project root run
+
+```sh
+build/install/cges/bin/cges --game data/test/query.json --query results
+```
+
+Use `--rg-solver BMC` for bounded model checking. The default uses SCC search.
+The session prints the original DOT path for each payoff. Render it with
+`dot -Tsvg input.dot -o graph.svg`. Bold edges show the main moves.
+Enter an original state ID (try HS_0), then the number of an alternative.
+Enter a blank line at the move prompt to cancel, next to advance at the state
+prompt, or quit to finish. Prompts go to stderr. Query mode retains solutions
+even with --memory.
+
+Each session creates a fresh directory. In solution-P-N.dot, P counts payoff
+assignments with solutions and N is zero for the original or the successful
+query number. The new automaton may omit the selected state. IDs are local
+to each diagram. All queries start from the original, including after failure.
+
+HS states restrict safe moves at one history/Büchi product state, including
+during reconstruction when several moves share a destination. GS states
+restrict Eve at one parity vertex. Oink solves the restricted game and the
+run graph recomputes safe transitions using the original Büchi automaton.
+Run `python3 src/test/query.py build/install/cges/bin/cges` for integration tests.
