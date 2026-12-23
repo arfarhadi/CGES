@@ -332,7 +332,7 @@ requested payoff, even when all agents follow the prescribed moves.
 This rules out a Nash equilibrium with **(0, 1, 1)** under this opening.
 CGES leaves the original PA intact and writes no new diagram.
 
-### Try all three queries
+### Try the three queries for (0, 1, 1)
 
 ```bash
 cges --game data/models/multipunish.json --query results
@@ -350,6 +350,41 @@ the three independent queries use these inputs.
 Each query starts from the original PA. State IDs and the solver's initial choices can vary.
 Check the move labels before selecting an option. For example, the state
 at `s6` is called `GS_2` in the last diagram.
+
+### Unsuccessful punishment query
+
+For **(0, 1, 1)**, the only alternative punishment move in the illustrated
+PA is at `s6`. Both destinations keep A1 from winning. To see a punishment
+query fail, use the same game with payoff **(1, 0, 0)**.
+
+In the [original PA for (1, 0, 0)](docs/multipunish/original-100.dot),
+the opening move `(a, a, a)` leads to `s1` forever. Only A1 wins.
+If play reaches `s3` after a deviation, the original response `(a, a, a)`
+leads to `s4`, where both A2 and A3 still lose.
+
+**What if the response at `s3` were `(b, b, a)`?** This move leads to the
+absorbing state `s5`. Either losing agent could then profit by changing only
+its own opening action and following the prescribed strategy afterward.
+
+| Agent deviating alone | Opening move after deviation | Play under the requested response | Deviator’s payoff |
+| --- | --- | --- | --- |
+| A2 | `(a, b, a)` | `s0 → s3 → s5 → s5 → …` | 0 → 1 |
+| A3 | `(a, a, b)` | `s0 → s3 → s5 → s5 → …` | 0 → 1 |
+
+Without a deviation, the payoff would still be **(1, 0, 0)**. The proposed
+response fails because it rewards a unilateral deviation. CGES cannot avoid
+this problem by changing the equilibrium path. The only way for A1 to win
+is to enter `s1` directly from `s0`, and that opening always permits both
+deviations to the same punishment state.
+
+**To reproduce**, start a fresh query session with the command above.
+Enter `next` until the payoff is `[A1:W,A2:L,A3:L]`. In the original DOT
+file, find the punishment state at `s3` reached from `HS_0` (`GS_0` in
+this run). Select `(b, b, a)` there. CGES reports
+
+```text
+No equilibrium for this payoff under the restriction
+```
 
 ## Performance
 
