@@ -408,10 +408,43 @@ taking it. Thus neither agent can profit even by deviating repeatedly.
 original PA, enter `GS_0` and select `(a, b, a)` (option `1` in this run).
 If the IDs differ, use the punishment state at `s3` reached from `HS_0`.
 
+### Punishment query at GS_4
+
+Return to the [original PA for (1, 0, 0)](docs/multipunish/original-100.dot).
+At `GS_4` (game state `s6`), request `(a, a, a)` in place of `(a, a, b)`.
+CGES finds an equilibrium with the same payoff **by avoiding the queried
+PA state**. The game state `s6` remains reachable.
+
+![The new PA reaches s6 at GS_6 with suspects A2 and A3. The solid arrow leads to s8 and the dashed arrow to s7.](docs/multipunish/gs4.svg)
+
+**Why the state changes.** In the original PA, reaching `s6` requires a
+second deviation at `s3` by A2. That identifies A2 as the sole suspect at
+`GS_4`. Simply prescribing `(a, a, a)` there would let A2 reach `s7` and win.
+
+Instead, CGES changes the response one step earlier. At `GS_0` (`s3`),
+`(a, b, a)` now leads to `s6` without a second deviation. Either A2 or A3
+could have caused the initial deviation, so the highlighted state `GS_6`
+has suspect set `{A2, A3}`. The restriction applies only to the original
+`GS_4`. At `GS_6`, the solid arrow prescribes `(a, a, b)` to `s8`.
+The requested `(a, a, a)` appears only as a deviation from that state.
+
+**Why Nash equilibrium holds.** The equilibrium play stays in `s1` after
+the opening, so A1 already earns 1. If A2 deviates alone, it can end up
+in `s4` or `s8`. Only A3 can redirect play from `s6` to `s7`, where A2
+would win. If A3 deviates alone, it can reach `s7` or `s8`, neither of
+which satisfies its objective. Both agents still earn 0 after any unilateral
+deviation.
+
+**To reproduce**, choose `[A1:W,A2:L,A3:L]` and select `GS_4` followed by
+option `1` in the illustrated original PA. If IDs vary, look for `s6` with
+A2 as the sole suspect. This independent query produced the
+[same DOT output](docs/multipunish/punishment-100.dot) as the preceding
+`GS_0` query in this run.
+
 ### Unsuccessful punishment query
 
 For **(0, 1, 1)**, both responses at `s6` keep A1 from winning.
-For **(1, 0, 0)**, consider the response at `GS_0` in the diagram above.
+For **(1, 0, 0)**, return to `GS_0` in the [original PA](docs/multipunish/original-100.svg).
 
 **What if the response at `s3` were `(b, b, a)`?** This move leads to the
 absorbing state `s5`. Either losing agent could then profit by changing only
