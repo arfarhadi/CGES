@@ -255,9 +255,27 @@ automaton labels.
 
 ![Original PA with equilibrium path s0 to s3 to s5 and punishment path s6 to s7](docs/multipunish/original.svg)
 
-The equilibrium play reaches `s5` and stays there. This satisfies the objectives
-of A2 and A3. A1 needs the play to settle in `s1`, so A1 loses. If A1 deviates
-at `s3` by playing `a` instead of `b`, the play reaches `s6` and then `s7`.
+#### Why the original strategy profile is a Nash equilibrium
+
+Following the prescribed moves gives `s0 → s3 → s5 → s5 → …`. Staying in
+`s5` satisfies A2 and A3's objectives and violates A1's, giving **(0, 1, 1)**.
+
+A Nash equilibrium requires that no agent can improve its own payoff by
+changing its strategy alone while the others keep theirs. A2 and A3 already
+earn the maximum Boolean payoff of 1. Only A1 could improve, and doing so
+would require eventually staying in `s1`.
+
+| Where could A1 first deviate? | What happens with A2 and A3 following their strategies? |
+| --- | --- |
+| `s0` | The opening move is `(a, b, a)`. Reaching `s1` requires `(a, a, a)`, which would require A2 to change. The game has no transition for `(b, b, a)` at `s0`. |
+| `s3` | A1 can switch from `b` to `a`, changing `(b, b, a)` to `(a, b, a)`. This takes play to `s6` instead of `s5`. |
+| `s5` | The only move is `(a, a, a)`, which loops back to `s5`. |
+
+After the deviation at `s3`, the prescribed response at `s6` is `(a, a, a)`,
+leading to `s7`. Only A3 can change the destination at `s6`, and `s7` has
+only a self-loop. Even if A1 changes its entire continuation strategy, it
+still earns 0. No agent has a profitable unilateral deviation.
+
 [Original DOT](docs/multipunish/original.dot)
 
 ### Equilibrium query
@@ -265,18 +283,33 @@ at `s3` by playing `a` instead of `b`, the play reaches `s6` and then `s7`.
 ![The opening move at HS_0 changes to (a, a, b) and still reaches s3](docs/multipunish/equilibrium.svg)
 
 At `HS_0` (`s0`), replace `(a, b, a)` with `(a, a, b)`. Both moves lead to
-`s3`, so the equilibrium still settles in `s5`. The punishment response
-still leads to `s7`. [Equilibrium query DOT](docs/multipunish/equilibrium.dot)
+`s3`, so play still settles in `s5` and yields **(0, 1, 1)**.
+
+**Why Nash equilibrium is preserved.** The new opening changes the actions of
+both A2 and A3. With A3 now playing `b`, A1 cannot produce the move
+`(a, a, a)` needed to reach `s1`. Switching A1's action to `b` would give
+`(b, a, b)`, which has no transition at `s0`. From `s3` onward the original
+analysis applies unchanged. A1's only deviation leads through `s6` to `s7`,
+and A2 and A3 already earn 1.
+
+[Equilibrium query DOT](docs/multipunish/equilibrium.dot)
 
 ### Punishment query
 
 ![The original opening move is restored and the response at s6 now leads to s8](docs/multipunish/punishment.svg)
 
-Start again from the original PA. At `GS_1` (`s6`), replace `(a, a, a)`
-with `(a, a, b)`. The response now leads to `s8` instead of `s7`. Neither
-state lets A1 reach `s1`, so the deviation still gives A1 no benefit.
-The original opening move `(a, b, a)` remains in place. The payoff describes
-equilibrium play, which still settles in `s5`.
+Start again from the original PA, keeping the opening move `(a, b, a)`.
+At `GS_1` (`s6`), replace `(a, a, a)` with `(a, a, b)`. This changes the
+response to A1's deviation at `s3` from a move to `s7` to a move to `s8`.
+
+**Why Nash equilibrium is preserved.** The equilibrium path never visits
+`s6`, so it still ends in the loop at `s5` and yields **(0, 1, 1)**.
+A1 still cannot reach `s1` at the opening. If A1 deviates at `s3`, A3's
+action `b` at `s6` now sends play to `s8`, where the only move is a self-loop.
+A1 therefore still earns 0 after deviating. A2 would lose at `s8`, but
+A2 already earns 1 on the equilibrium path. The Nash test compares each
+agent's unilateral deviations with that agent's equilibrium payoff.
+
 [Punishment query DOT](docs/multipunish/punishment.dot)
 
 ### Try both queries
