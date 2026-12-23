@@ -1,6 +1,6 @@
 # CGES — Concurrent Game Equilibrium Synthesizer
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 CGES is a Java-based tool for **rational synthesis in multi-agent systems**. Given a deterministic concurrent game, agents' Linear Temporal Logic (LTL) objectives, and a target payoff assignment, CGES computes temporal Nash equilibria with punishment strategies and exports the resulting solutions for inspection and visualization.
 
@@ -39,7 +39,8 @@ The IAL 2026 work establishes a structural determinism result for this connector
 
 The same work defines an interactive contrastive query: given a state and an alternative move, ask why the synthesized connector chooses its main move rather than that alternative. The query checks whether the alternative can be substituted while preserving the target payoff and rationality constraints, reusing intermediate synthesis results.
 
-**Implementation status:** the contrastive-query algorithm is described in the IAL 2026 paper, but its integration into the CGES codebase is identified as future work. CGES does not currently provide a live LLM-agent integration; using the PA as a runtime supervisory layer for generative agents is also future work.
+This fork implements [Algorithm 3](#algorithm-3) through the `--query` option.
+CGES does not currently integrate with live LLM agents.
 
 ## Features
 
@@ -59,10 +60,9 @@ The same work defines an interactive contrastive query: given a state and an alt
   - Exports concurrent, history, suspect, and solution structures in DOT format.
   - Provides output and memory-related options for solution processing.
 
-- **Explainability research**
-  - Establishes the determinism properties of synthesized PA connectors.
-  - Specifies contrastive “why X, not Y?” queries for equilibrium and punishment states.
-  - Describes local model restriction and reuse of previously computed artifacts rather than full re-synthesis.
+- **Interactive queries (Algorithm 3)**
+  - Tests alternative moves at equilibrium and punishment states for the same payoff.
+  - Saves each successful result separately so you can compare it with the original PA.
 
 ## How the synthesis works
 
@@ -79,7 +79,7 @@ Lasso search can use bounded model checking (BMC) or SCC-based search, depending
 ## Requirements
 
 - Java 17 or higher
-- Gradle (build tool)
+- Gradle wrapper (included)
 - Docker runtime (optional)
 - Dependencies:
   - Oink — parity-game solving
@@ -89,10 +89,17 @@ Lasso search can use bounded model checking (BMC) or SCC-based search, depending
 
 ## Installation
 
-### Build and install with Gradle
+### Build this fork
+
+Use the included Gradle wrapper and make sure `oink` is on your `PATH`.
+Run the examples from the repository root.
 
 ```bash
+git clone https://github.com/arfarhadi/CGES.git
+cd CGES
 ./gradlew installDist
+export PATH="$PWD/build/install/cges/bin:$PATH"
+cges --help
 ```
 
 ### Build with Docker
@@ -101,26 +108,19 @@ Lasso search can use bounded model checking (BMC) or SCC-based search, depending
 docker build -t cges .
 ```
 
-### Build from source
-
-```bash
-git clone https://github.com/incaseoftrouble/CGES.git
-cd CGES
-./gradlew build
-```
-
 ## Usage
 
 ### Basic command structure
 
 ```bash
-cges [OPTIONS] --game <file.json> | --game-explicit <file>
+cges [OPTIONS] --game <file.json>
+cges [OPTIONS] --game-explicit <file>
 ```
 
 ### Docker
 
 ```bash
-docker run cges [OPTIONS] --game <file.json>
+docker run --rm cges --game data/test/query.json
 ```
 
 ### Command-line options
@@ -133,11 +133,85 @@ docker run cges [OPTIONS] --game <file.json>
 --write-dot-sg      Write the suspect game in DOT format
 --write-dot-sol     Write the solutions in DOT format
 -O, --output        Write assignments with Nash equilibria (default: stdout)
---rg-solver         Select the solver used to search for a lasso
+--rg-solver         GRAPH_SEARCH (default, SCC-based) or BMC
+--query DIR         Explore alternative moves and write PA diagrams under DIR
 --memory            Conserve memory by not storing solutions
 ```
 
-For the exact input syntax and available option values, consult the source code and examples in the repository.
+## Algorithm 3
+
+Can CGES still find a Nash equilibrium with the same payoff if the main move
+at a particular PA state is restricted to a chosen alternative? Start with
+[the small query model](data/test/query.json).
+
+```bash
+cges --game data/test/query.json --query results
+```
+
+CGES prints the payoff, the original diagram path and the available state IDs
+to standard error. Bold edges in the diagram mark the main moves.
+
+1. For an **equilibrium query**, enter `HS_0`. Check the main move and enter
+   `1` to try the first alternative.
+2. For an independent **punishment query**, find the `GS_*` state reached by
+   a deviation from `HS_0` in the **original** diagram. Enter its ID and
+   select option `1`.
+3. Enter `quit` to finish. At the state prompt, `next` advances to the next
+   payoff with a solution. At the move prompt, press Enter to cancel.
+
+Each query starts from the original solution for that payoff. You can also
+try [forte-fig1.json](data/models/forte-fig1.json) or
+[multipunish.json](data/models/multipunish.json) by changing the game path.
+Use the IDs and choices printed for that model. Query mode retains solutions
+even when `--memory` is set.
+
+### Compare the diagrams
+
+Each session creates a new `results/cges-*` directory. For the two successful
+queries above, open these files in that directory.
+
+| File | Port automaton |
+| --- | --- |
+| `solution-1-0.dot` | Original |
+| `solution-1-1.dot` | Equilibrium query |
+| `solution-1-2.dot` | Punishment query |
+
+The first number counts payoffs with solutions. The second counts successful
+queries for that payoff, starting at zero for the original. To render all
+three diagrams, run this command **inside the session directory** with Graphviz installed.
+
+```bash
+for file in solution-1-*.dot; do
+  dot -Tsvg "$file" -o "${file%.dot}.svg"
+done
+```
+
+### Interpret the result
+
+| State | What CGES restricts |
+| --- | --- |
+| `HS_*` | Safe moves at one history/Büchi product state on the equilibrium path |
+| `GS_*` | Eve’s proposal at one punishment vertex in the parity game. Oink solves the restricted game and CGES recomputes safe transitions. |
+
+A successful query preserves the payoff. If the selected state remains
+reachable, it uses the requested move. The solution may also avoid that
+state entirely. IDs are local to each diagram, and several PA states can
+represent the same concurrent game state. Compare state labels and the
+paths leading to them before concluding that a game state disappeared.
+
+`No alternative moves` means there is no other candidate at that state.
+`No equilibrium for this payoff under the restriction` means the solver
+found no solution for the chosen restriction. Neither outcome writes a new diagram.
+
+### Test both solvers
+
+From the repository root, run the [integration tests](src/test/query.py)
+with Python 3. They exercise both query types and a restriction that prevents
+an equilibrium, using both `GRAPH_SEARCH` and `BMC`.
+
+```bash
+python3 src/test/query.py build/install/cges/bin/cges
+```
 
 ## Performance
 
@@ -174,34 +248,3 @@ CGES builds on the following open-source projects:
 For questions about CGES and the associated research, contact:
 
 - **Alireza Farhadi** — [alireza.farhadi@gmail.com](mailto:alireza.farhadi@gmail.com)
-
----
-
-Last updated: 2026-12-10
-
-## Algorithm 3 — contrastive queries
-
-Build with `./gradlew installDist` and put Oink on PATH. From the project root run
-
-```sh
-build/install/cges/bin/cges --game data/test/query.json --query results
-```
-
-Use `--rg-solver BMC` for bounded model checking. The default uses SCC search.
-The session prints the original DOT path for each payoff. Render it with
-`dot -Tsvg input.dot -o graph.svg`. Bold edges show the main moves.
-Enter an original state ID (try HS_0), then the number of an alternative.
-Enter a blank line at the move prompt to cancel, next to advance at the state
-prompt, or quit to finish. Prompts go to stderr. Query mode retains solutions
-even with --memory.
-
-Each session creates a fresh directory. In solution-P-N.dot, P counts payoff
-assignments with solutions and N is zero for the original or the successful
-query number. The new automaton may omit the selected state. IDs are local
-to each diagram. All queries start from the original, including after failure.
-
-HS states restrict safe moves at one history/Büchi product state, including
-during reconstruction when several moves share a destination. GS states
-restrict Eve at one parity vertex. Oink solves the restricted game and the
-run graph recomputes safe transitions using the original Büchi automaton.
-Run `python3 src/test/query.py build/install/cges/bin/cges` for integration tests.
