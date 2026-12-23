@@ -220,13 +220,23 @@ moves reach the same state. Can we switch between them? Independently, can
 we change the response to a deviation? Both queries succeed with **payoff
 (0, 1, 1)**. Moves and payoffs use agent order **(A1, A2, A3)**.
 
+### Concurrent game
+
+![Multipunish game with nine states, two moves from s0 to s3 and two possible responses at s6](docs/multipunish/game.svg)
+
+Play starts at `s0`. Each arrow lists a joint move in order (A1, A2, A3).
+Teal circles mark the states where the atomic proposition of the same name
+holds. The two moves from `s0` to `s3` illustrate the equilibrium query below.
+The branches from `s6` to `s7` and `s8` illustrate the punishment query.
+[Game DOT](docs/multipunish/game.dot)
+
+### Original port automaton
+
 Each box shows the PA state ID above its game state. Blue boxes form the
 equilibrium path. The dashed edge shows a deviation into the amber punishment
 branch. A thick green arrow marks the requested move in each result.
 The diagrams retain all transitions. The linked DOT files include the full
 automaton labels.
-
-### Original port automaton
 
 ![Original PA with equilibrium path s0 to s3 to s5 and punishment path s6 to s7](docs/multipunish/original.svg)
 
