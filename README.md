@@ -355,10 +355,29 @@ at `s6` is called `GS_2` in the last diagram.
 
 ![Equilibrium play stays in s1. Deviations by A2 or A3 reach GS_0 at s3, where the prescribed response leads to s4.](docs/multipunish/original-100.svg)
 
-The blue path follows `(a, a, a)` from `s0` to `s1` and stays there. Only A1 wins.
-The two moves on the dashed arrow from `HS_0` represent separate deviations
-by A2 and A3. Both reach `GS_0` (`s3`), where the prescribed response
-`(a, a, a)` leads to `s4` and both agents still lose.
+#### Why the payoff (1, 0, 0) is a Nash equilibrium outcome
+
+The prescribed opening `(a, a, a)` gives the blue path `s0 → s1 → s1 → …`.
+Only A1 achieves its objective. To check for a Nash equilibrium, let one
+agent change its entire strategy while the other two keep theirs, including
+their responses to deviations.
+
+- **A1** already earns 1, the maximum Boolean payoff.
+- **A2** can open with `b`, producing `(a, b, a)` and reaching `GS_0` (`s3`).
+  With A1 and A3 playing `a`, A2 can play `a` and reach `s4`, or deviate
+  again with `b` and reach `GS_4` (`s6`). At `s6`, A3 plays `b`, so the
+  only compatible move is `(a, a, b)` to `s8`. A2 cannot force `s7`, which
+  requires A3 to play `a`, or `s5`, which requires A1 to play `b` at `s3`.
+  Both possible outcomes, `s4` and `s8`, leave A2 with 0.
+- **A3** can open with `b`, producing `(a, a, b)` and reaching the same
+  `GS_0` (`s3`). With A1 and A2 playing `a`, the only legal move there is
+  `(a, a, a)` to `s4`. A3 can reach neither `s2` nor `s5` and earns 0.
+
+The states `s1`, `s4` and `s8` have only self-loops. Anyone who follows the
+opening move therefore has no later opportunity to change the outcome.
+Even repeated deviations by a single agent cannot improve that agent’s
+payoff. The strategy profile encoded by this PA is a **Nash equilibrium**.
+
 [Original DOT for (1, 0, 0)](docs/multipunish/original-100.dot)
 
 ### Unsuccessful punishment query
