@@ -380,6 +380,34 @@ payoff. The strategy profile encoded by this PA is a **Nash equilibrium**.
 
 [Original DOT for (1, 0, 0)](docs/multipunish/original-100.dot)
 
+### Successful punishment query for payoff (1, 0, 0)
+
+At `GS_0` (game state `s3`), can we replace the original response `(a, a, a)`
+with `(a, b, a)`? **Yes.** The green arrow now leads to `GS_6` (`s6`).
+The old response to `s4` remains possible only if A2 deviates again.
+
+![The new response at GS_0 leads to GS_6 and then s8. Further deviations can lead to s4 or s7.](docs/multipunish/punishment-100.svg)
+
+[Resulting port automaton in DOT format](docs/multipunish/punishment-100.dot)
+
+**Why the Nash equilibrium survives.** The blue path still follows
+`s0 → s1 → s1 → …`, giving **(1, 0, 0)**. A1 already earns 1. Since
+`s1` has only a self-loop, A2 or A3 must deviate at the opening to change
+the outcome. Either can reach `s3`, but their options then differ.
+
+| Agent deviating alone | Possible continuations from `s3` | Why the agent still earns 0 |
+| --- | --- | --- |
+| A2 | Play `a` to reach `s4`, or play `b` to reach `s6` and then `s8`. | A1 plays `a` at `s3`, ruling out `s5`. A3 plays `b` at `s6`, ruling out `s7`. |
+| A3 | Follow the only legal response with A1 and A2 fixed at `s3`, reaching `s6`. There A3 can choose `a` for `s7` or `b` for `s8`. | Both states are absorbing. A3 needs `s2` or `s5`. |
+
+The dashed edge to `s7` matters because **A2 would win there, but only A3
+can choose that edge**. A2 cannot force it alone, and A3 gains nothing by
+taking it. Thus neither agent can profit even by deviating repeatedly.
+
+**To reproduce**, select `[A1:W,A2:L,A3:L]` in the query session. In the
+original PA, enter `GS_0` and select `(a, b, a)` (option `1` in this run).
+If the IDs differ, use the punishment state at `s3` reached from `HS_0`.
+
 ### Unsuccessful punishment query
 
 For **(0, 1, 1)**, both responses at `s6` keep A1 from winning.
