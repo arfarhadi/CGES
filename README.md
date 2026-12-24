@@ -505,12 +505,46 @@ takes the game to `s4` or `s5`, making A2's deviation profitable.
 Playing `b` takes it to `s6` or `s7`, making A1's deviation profitable.
 Remembering the entire state history cannot resolve this ambiguity.
 
-**EVE's default strategies can remember joint moves.** A3 can play `a`
-after observing `(b,a,a,a)` and `b` after observing `(a,b,a,a)`.
-Either way, the deviator still gets zero regardless of A4's choice.
-On the prescribed path, play stays at `s1` after the first step, so
-A3 and A4 already get one. This gives a Nash equilibrium under EVE's
-default semantics.
+#### EVE witness and punishment responses
+
+EVE's default non-emptiness check on [hidden.rml](docs/ambiguous/hidden.rml)
+returned **YES** with winning coalition **A3, A4**. The green path shows
+the entire witness graph returned by EVE. The orange branches illustrate
+one way to complete that witness with punishment moves. EVE computed
+punishment regions but did not export those moves in the witness.
+
+![EVE's green path loops at s1. The reconstructed responses distinguish two visits to s2 by the previous joint move and lead to s4 or s6.](docs/ambiguous/hidden-eve.svg)
+
+The [diagram](docs/ambiguous/hidden-eve.dot) shows full moves in order
+(A1, A2, A3, A4). Dashed arrows mark unilateral deviations. The two
+orange boxes labeled `s2` represent **one game state with two different
+memories**. A3 remembers the joint move that led there. For this
+illustration, A4 plays `a` in both cases.
+
+**Why the payoff (0,0,1,1) is a Nash equilibrium.** The prescribed
+`(a,a,a,a)` reaches `s1` and repeats forever. A3 and A4 already earn
+one, the maximum payoff. Only A1 and A2 could gain by deviating.
+
+| Opening move observed by A3 | Response at `s2` | Why the deviator still earns zero |
+| --- | --- | --- |
+| `(b,a,a,a)` identifies A1 | `(a,a,a,a)` reaches `s4` | A1 needs `s6` or `s7`. |
+| `(a,b,a,a)` identifies A2 | `(a,a,b,a)` reaches `s6` | A2 needs `s4` or `s5`. |
+
+Neither A1 nor A2 has another choice after the opening move. Both
+destinations are absorbing, so no unilateral change of strategy pays.
+The simultaneous deviation by A1 and A2 falls outside the Nash test.
+
+<details>
+<summary>How the EVE witness was extracted</summary>
+
+The unmodified solver reported `Winning Coalition ['A3', 'A4']`.
+We captured the two edges of `L_sigma` before plotting. Both carry the
+empty set of true action variables, which encodes `(a,a,a,a)`.
+For lasso printing only, we corrected the vertex lookup in `find_prefix`
+locally to use vertex names consistently. The resulting prefix `[0,1]`
+and cycle `[1,1]` agree with the captured graph.
+
+</details>
 
 **Could another equilibrium go through `s2`?** A3 wins there if the two
 actions match, and A4 wins if they differ. Whichever player loses can
