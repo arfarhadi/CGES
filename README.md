@@ -561,16 +561,30 @@ Both tools accept the path to `s1`. A4 can independently choose either
 action at each of the two response states, giving four pure memoryless
 equilibria with the same payoff.
 
-#### CGES port automaton for revealed identity
+<a id="cges-port-automaton-for-revealed-identity"></a>
 
-![CGES prescribes the path from s0 to s1. A unilateral deviation by A1 leads through s2 to s5, and one by A2 through s3 to s6.](docs/ambiguous/revealed-pa.svg)
+#### EVE and CGES with revealed identity
 
-The diagram preserves all nine states and eleven transitions from the
-[CGES DOT output](docs/ambiguous/revealed-pa.dot). The
-[display version](docs/ambiguous/revealed-pa-view.dot) pairs each automaton
-state with its game state and shows all four actions in order (A1, A2, A3, A4).
-Green marks equilibrium play. Dashed arrows show unilateral deviations, and
-solid orange arrows show the prescribed responses.
+Both tools find **(0,0,1,1)**. The green paths show the same play in
+the game. The two states `HS_1` and `HS_2` on the right both represent
+`s1`, so the extra step in the automaton does not change the outcome.
+
+![EVE's witness moves from s0 to s1 and loops. CGES shows the same play and responses through s2 to s5 and through s3 to s6.](docs/ambiguous/revealed-comparison.svg)
+
+**Left — EVE.** The default non-emptiness check on
+[revealed.rml](docs/ambiguous/revealed.rml) returned `YES` with winning
+coalition A3 and A4. Its entire witness graph (`L_sigma`) has two edges,
+`s0 → s1` and `s1 → s1`, both labeled `(a,a,a,a)` in order A1, A2, A3, A4.
+EVE checked punishment regions but did not include specific responses
+in this graph. We captured the edges before plotting and used the same
+local prefix-printing correction described above to verify the lasso.
+
+**Right — CGES.** The [port automaton](docs/ambiguous/revealed-pa.svg)
+shows which responses CGES selected. Dashed arrows mark unilateral
+deviations and solid orange arrows show the prescribed continuations.
+The [comparison diagram](docs/ambiguous/revealed-comparison.dot) retains
+all nine states and eleven transitions from the
+[CGES DOT output](docs/ambiguous/revealed-pa.dot).
 
 **Why this is a Nash equilibrium.** At `HS_0`, the move `(a,a,a,a)` takes
 the game to `s1`. The automaton advances from `HS_1` to `HS_2` and loops
