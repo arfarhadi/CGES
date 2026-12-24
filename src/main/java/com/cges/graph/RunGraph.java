@@ -81,11 +81,16 @@ public final class RunGraph<S> {
     }
 
     public RunGraph<S> restrict(RunState<S> state, Move move) {
-        return new RunGraph<>(this, deviationSolver, Map.of(state, move));
+        var restrictions = new HashMap<>(forced);
+        var previous = restrictions.putIfAbsent(state, move);
+        if (previous != null && !previous.equals(move)) {
+            throw new IllegalArgumentException("Conflicting equilibrium restriction");
+        }
+        return new RunGraph<>(this, deviationSolver, Map.copyOf(restrictions));
     }
 
     public RunGraph<S> restrict(PriorityState<S> state, Move move) {
-        return new RunGraph<>(this, deviationSolver.restrict(state, move), Map.of());
+        return new RunGraph<>(this, deviationSolver.restrict(state, move), forced);
     }
 
     public Stream<Transition<HistoryState<S>>> safeTransitions(RunState<S> state) {

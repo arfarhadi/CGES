@@ -583,10 +583,9 @@ and by the winner A2 to `s1` in solution 3. Neither branch appears in these CGES
 #### Equilibrium queries for both zero-payoff solutions
 
 PRALINE solutions **2** and **5** both give `(0,0,0)` in
-[Multipunish](data/models/multipunish.json). **The standard query session reproduced
-solution 2. Reproducing solution 5 in this experiment required a local change to retain
-earlier restrictions.** The two results below are not independent queries supported
-by the current CLI.
+[Multipunish](data/models/multipunish.json). **The independent mode reproduced
+solution 2. Cumulative mode also reproduced solution 5 by retaining earlier restrictions.**
+See [the CLI walkthrough](#cumulative-queries-on-multipunish) to try it.
 
 We selected `[A1:L,A2:L,A3:L]` with `GRAPH_SEARCH`. Our starting strategy played
 `aab` at `s0`, then `aaa` at `s3` and stayed at `s4`. Both PRALINE strategies
@@ -621,7 +620,7 @@ Only A2 can change the outcome unilaterally on this path. At the opening A2 reac
 `s1`, where only A1 wins. At `s3` A2 can reach `s6`, but A3 then chooses `b`
 and sends play to `s8`. Neither deviation gives A2 `s5` or `s7`.
 
-**Solution 5 · local experiment with cumulative equilibrium queries**
+**Solution 5 · cumulative equilibrium queries**
 
 ```mermaid
 flowchart LR
@@ -649,8 +648,8 @@ applies to one internal run state. Two run states can represent `s3` with differ
 Büchi automaton states. In the standard run, requesting `aba` at `HS_1` allowed the
 solver to use the other copy and still play `aaa` at `s3`.
 
-For the local experiment we reused each returned graph and strategy and accumulated
-the move restrictions by run state. The solver itself was unchanged.
+With `--cumulative`, CGES reuses each successful result and retains the restrictions by run state.
+The following example starts with `aab`. Skip step 1 if CGES already chose `aba`.
 
 | Step | Restriction added | Equilibrium path after solving |
 | --- | --- | --- |
@@ -978,6 +977,7 @@ docker run --rm cges --game data/test/query.json
 -O, --output        Write assignments with Nash equilibria (default: stdout)
 --rg-solver         GRAPH_SEARCH (default, SCC-based) or BMC
 --query DIR         Explore alternative moves and write PA diagrams under DIR
+--cumulative        Keep successful restrictions for the current payoff (requires --query)
 --memory            Conserve memory by not storing solutions
 ```
 
@@ -1002,11 +1002,40 @@ to standard error. Bold edges in the diagram mark the main moves.
 3. Enter `quit` to finish. At the state prompt, `next` advances to the next
    payoff with a solution. At the move prompt, press Enter to cancel.
 
-Each query starts from the original solution for that payoff. You can also
+By default, each query starts from the original solution for that payoff. You can also
 try [forte-fig1.json](data/models/forte-fig1.json) or
 [the Multipunish example](#multipunish-worked-example) by changing the game path.
 Use the IDs and choices printed for that model. Query mode retains solutions
 even when `--memory` is set.
+
+### Cumulative queries on Multipunish
+
+Use `--query` alone to compare independent alternatives against one original PA.
+Add `--cumulative` to refine the **latest successful PA** for each payoff.
+
+```bash
+cges --game data/models/multipunish.json --query results --cumulative
+```
+
+1. Select `[A1:L,A2:L,A3:L]` with `next` if necessary. Open the DOT file printed by CGES.
+2. At `HS_0` (game state `s0`), choose `(a,b,a)` if the current move is `(a,a,b)`.
+   In the illustrated run this was option `2`. Skip this step if the opening is already correct.
+3. In the **latest** diagram find the equilibrium state at `s3` (here `HS_1`).
+   Change `(a,a,a)` to `(a,b,a)` (here option `1`). If the new diagram still
+   prescribes `(a,a,a)` at another internal copy of `s3`, repeat on that copy.
+4. Check for `s0 → s3 → s6 → s8` with moves `aba, aba, aab`.
+   [Compare the two zero-payoff diagrams](#equilibrium-queries-for-both-zero-payoff-solutions).
+   State IDs and option numbers can change after each solve. Use the printed move labels.
+5. Enter `next` to start fresh at the next payoff. For `[A1:W,A2:L,A3:L]`, try
+   the punishment state at `s3` reached from `HS_0`. If it plays `(a,a,a)`,
+   request `(a,b,a)` to [match PRALINE](#matching-praline-with-punishment-queries).
+
+You can mix equilibrium (`HS_*`) and punishment (`GS_*`) queries within a payoff.
+Each successful choice locks a move at that internal state **if it remains reachable**.
+Other copies of the same game state can still choose differently. A locked state has
+no alternative moves. A failed, invalid or cancelled query leaves the latest PA and
+all earlier restrictions intact. Use `quit` and start a new session to revisit an earlier
+choice. Restrictions are not saved across sessions.
 
 ### Compare the diagrams
 

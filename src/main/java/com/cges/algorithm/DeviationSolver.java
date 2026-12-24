@@ -18,6 +18,7 @@ import com.cges.parity.Solution;
 import com.cges.parity.SuspectParityGame;
 
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -54,6 +55,7 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
     private final Map<Agent, Literal> agentLiterals;
     private final List<String> atomicPropositions;
     private final Set<Agent> losingAgents;
+    private final Map<PriorityState<S>, Move> forced;
     private final SuspectParityGame<S> parityGame;
     private final Solution<PriorityState<S>> paritySolution;
 
@@ -82,6 +84,7 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
                                         atomicPropositions));
 
         var gameSolution = solveParityGame(eveState, goal);
+        forced = Map.of();
         parityGame = gameSolution.parityGame();
         paritySolution = gameSolution.solution();
         assert paritySolution.oddWinning().stream().allMatch(s -> {
@@ -92,8 +95,14 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
         }) : "Parity game solution is inconsistent";
     }
 
+    private Stream<PriorityState<S>> allowedSuccessors(PriorityState<S> state) {
+        var edges = parityGame.successors(state);
+        var required = forced.get(state);
+        return required == null ? edges : edges.filter(t -> required.equals(t.adam().move()));
+    }
+
     public Stream<Move> proposals(PriorityState<S> state) {
-        return parityGame.successors(state).map(next -> next.adam().move()).distinct();
+        return allowedSuccessors(state).map(next -> next.adam().move()).distinct();
     }
 
     public DeviationSolver<S> restrict(PriorityState<S> state, Move move) {
@@ -110,14 +119,16 @@ public final class DeviationSolver<S> implements PunishmentStrategy<S> {
         atomicPropositions = base.atomicPropositions;
         losingAgents = base.losingAgents;
         parityGame = base.parityGame;
+        var restrictions = new HashMap<>(base.forced);
+        restrictions.put(target, move);
+        forced = Map.copyOf(restrictions);
         paritySolution = solver.solve(new com.cges.parity.ParityGame<PriorityState<S>>() {
             public Set<PriorityState<S>> states() { return parityGame.states(); }
             public int priority(PriorityState<S> state) { return parityGame.priority(state); }
             public Player owner(PriorityState<S> state) { return parityGame.owner(state); }
 
             public Stream<PriorityState<S>> successors(PriorityState<S> state) {
-                var edges = parityGame.successors(state);
-                return target.equals(state) ? edges.filter(t -> move.equals(t.adam().move())) : edges;
+                return allowedSuccessors(state);
             }
         });
     }

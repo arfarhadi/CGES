@@ -104,6 +104,9 @@ public final class Main implements Callable<Void> {
     @Option(names = "--query", description = "Interactively query alternative moves, writing DOT files in DIR", paramLabel = "DIR")
     private java.nio.file.Path queryDirectory;
 
+    @Option(names = "--cumulative", description = "Keep successful --query restrictions within each payoff")
+    private boolean cumulative;
+
     static class GameSource {
         @Nullable
         @Option(names = "--game", description = "Source file in JSON format")
@@ -209,6 +212,7 @@ public final class Main implements Callable<Void> {
 
     @Override
     public Void call() throws Exception {
+        checkArgument(!cumulative || queryDirectory != null, "--cumulative requires --query DIR");
         Input<?> input = parseGame();
         if (!writeModule.isEmpty()) {
             Map<String, String> names = writeModule.stream().map(s -> s.split(","))
@@ -245,7 +249,7 @@ public final class Main implements Callable<Void> {
         } else {
             var solutionList = solve(input);
             if (queryDirectory != null) {
-                var session = new QuerySession(queryDirectory, solver);
+                var session = new QuerySession(queryDirectory, solver, cumulative);
                 for (var solution : solutionList) {
                     if (!session.explore(solution)) {
                         break;

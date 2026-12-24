@@ -16,17 +16,19 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** Each choice is evaluated against the original solution for this payoff. */
+/** Independent queries use the original solution. Cumulative queries advance only on success. */
 final class QuerySession {
     private final BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
     private final Path directory;
     private final RunGraphSolver.LassoSolver solver;
+    private final boolean cumulative;
     private int payoff;
 
-    QuerySession(Path directory, RunGraphSolver.LassoSolver solver) throws IOException {
+    QuerySession(Path directory, RunGraphSolver.LassoSolver solver, boolean cumulative) throws IOException {
         Files.createDirectories(directory);
         this.directory = Files.createTempDirectory(directory, "cges-");
         this.solver = solver;
+        this.cumulative = cumulative;
     }
 
     private <S> DotWriter.PortStates<S> write(GameSolution<S> solution, int attempt) throws IOException {
@@ -44,13 +46,15 @@ final class QuerySession {
 
     <S> boolean explore(GameSolution<S> original) throws IOException {
         payoff++;
-        var graph = original.runGraph();
-        var strategy = original.strategy();
-        System.err.println("Payoff " + original.assignment().format(graph.suspectGame().historyGame().concurrentGame().agents()));
+        var current = original;
+        System.err.println("Payoff " + original.assignment().format(original.runGraph().suspectGame().historyGame().concurrentGame().agents()));
         var states = write(original, 0);
         int attempt = 0;
         while (true) {
-            System.err.println("Original states " + states.runs().keySet() + " " + states.punishments().keySet());
+            var graph = current.runGraph();
+            var strategy = current.strategy();
+            System.err.println((cumulative ? "Current states " : "Original states ")
+                            + states.runs().keySet() + " " + states.punishments().keySet());
             System.err.print("State ID, next or quit > ");
             String id = input.readLine();
             if (id == null || id.strip().equals("quit")) {
@@ -111,7 +115,12 @@ final class QuerySession {
             var modified = restrict.apply(choices.get(index - 1));
             var result = RunGraphSolver.solve(modified, solver);
             if (result.isPresent()) {
-                write(new GameSolution<>(original.suspectGame(), modified, original.assignment(), result.get()), ++attempt);
+                var solution = new GameSolution<>(original.suspectGame(), modified, original.assignment(), result.get());
+                var updated = write(solution, ++attempt);
+                if (cumulative) {
+                    current = solution;
+                    states = updated;
+                }
             } else {
                 System.err.println("No equilibrium for this payoff under the restriction");
             }
