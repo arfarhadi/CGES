@@ -1,0 +1,22 @@
+digraph {
+HS_2 [shape=record,xlabel=HS_2,label="{s1|A1: (Fs6 \| Fs7)|A2: (Fs4 \| Fs5)|(G!s4 & G!s5 & G!s6 & G!s7)}"]
+HS_0 [shape=record,xlabel=HS_0,label="{s0|A1: (Fs6 \| Fs7)|A2: (Fs4 \| Fs5)|A3: (Fs1 \| Fs4 \| Fs7)|A4: (Fs1 \| Fs5 \| Fs6)|(Fs1 & G!s4 & G!s5 & G!s6 & G!s7)}"]
+HS_1 [shape=record,xlabel=HS_1,label="{s1|A1: (Fs6 \| Fs7)|A2: (Fs4 \| Fs5)|A3: (Fs1 \| Fs4 \| Fs7)|A4: (Fs1 \| Fs5 \| Fs6)|(Fs1 & G!s4 & G!s5 & G!s6 & G!s7)}"]
+GS_8 [shape=record,xlabel=GS_8,style=dotted,label="{s6|A2: (Fs4 \| Fs5)}|0"]
+GS_5 [shape=record,xlabel=GS_5,style=dotted,label="{s5|A1: (Fs6 \| Fs7)}|0"]
+GS_0 [shape=record,xlabel=GS_0,style=dotted,label="{s3|A2: (Fs4 \| Fs5)}|1"]
+GS_3 [shape=record,xlabel=GS_3,style=dotted,label="{s2|A1: (Fs6 \| Fs7)}|1"]
+GS_2 [shape=record,xlabel=GS_2,style=dotted,label="{s6|A2: (Fs4 \| Fs5)}|0"]
+GS_1 [shape=record,xlabel=GS_1,style=dotted,label="{s5|A1: (Fs6 \| Fs7)}|0"]
+HS_2 -> HS_2 [label="a, a, a, a",penwidth=2];
+HS_0 -> HS_1 [label="a, a, a, a",penwidth=2];
+HS_0 -> GS_0 [style=dotted,label="a, b, a, a"];
+HS_0 -> GS_3 [style=dotted,label="b, a, a, a"];
+HS_1 -> HS_2 [label="a, a, a, a",penwidth=2];
+GS_0 -> GS_8 [label="a, a, b, a",penwidth=2]
+GS_1 -> GS_1 [label="a, a, a, a",penwidth=2]
+GS_2 -> GS_2 [label="a, a, a, a",penwidth=2]
+GS_3 -> GS_5 [label="a, a, a, b",penwidth=2]
+GS_5 -> GS_1 [label="a, a, a, a",penwidth=2]
+GS_8 -> GS_2 [label="a, a, a, a",penwidth=2]
+}

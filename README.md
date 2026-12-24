@@ -527,6 +527,32 @@ Both tools accept the path to `s1`. A4 can independently choose either
 action at each of the two response states, giving four pure memoryless
 equilibria with the same payoff.
 
+#### CGES port automaton for revealed identity
+
+![CGES prescribes the path from s0 to s1. A unilateral deviation by A1 leads through s2 to s5, and one by A2 through s3 to s6.](docs/ambiguous/revealed-pa.svg)
+
+The diagram preserves all nine states and eleven transitions from the
+[CGES DOT output](docs/ambiguous/revealed-pa.dot). The
+[display version](docs/ambiguous/revealed-pa-view.dot) pairs each automaton
+state with its game state and shows all four actions in order (A1, A2, A3, A4).
+Green marks equilibrium play. Dashed arrows show unilateral deviations, and
+solid orange arrows show the prescribed responses.
+
+**Why this is a Nash equilibrium.** At `HS_0`, the move `(a,a,a,a)` takes
+the game to `s1`. The automaton advances from `HS_1` to `HS_2` and loops
+there while the game stays at `s1`. A3 and A4 already achieve their goals,
+so neither can improve on the payoff **(0,0,1,1)**. Only A1 and A2 could gain.
+
+| Who changes the opening move? | Observed state | Prescribed response in this run | Why the deviator still gets 0 |
+| --- | --- | --- | --- |
+| A1 plays `b` | `GS_3 · s2` | `(a,a,a,b)` reaches `s5` | A1 needs `s6` or `s7`. |
+| A2 plays `b` | `GS_0 · s3` | `(a,a,b,a)` reaches `s6` | A2 needs `s4` or `s5`. |
+
+A1 and A2 have only one available action after the opening move, and
+both `s5` and `s6` are absorbing. Even changing a deviator's entire
+continuation cannot improve its payoff. The distinct states `s2` and `s3`
+let A3 choose the correct response using only the observed state history.
+
 ### Why the strategy definitions matter
 
 Gutierrez, Najib, Perelli and Wooldridge distinguish **run-based**
