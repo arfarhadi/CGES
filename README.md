@@ -12,7 +12,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Rational synthesis
 
@@ -407,6 +407,111 @@ this run). Select `(b, b, a)` there. CGES reports
 ```text
 No equilibrium for this payoff under the restriction
 ```
+
+</details>
+
+### PRALINE and CGES on Multipunish
+
+Both solvers prescribe the same moves along each equilibrium path. **Their punishments differ.**
+The diagrams pair [PRALINE](https://github.com/romainbrenguier/Praline/tree/430b2ceb30166cb5fcb77cda99387bbe7d296277)'s
+explicit strategies with the original CGES port automata. Both tools supplied the responses directly.
+
+Green nodes follow the equilibrium. Orange nodes show play after a deviation.
+Solid arrows give prescribed moves and dashed arrows show unilateral deviations.
+Read `aba` as `(a,b,a)` in agent order. PRALINE nodes list suspects after the game state.
+CGES nodes retain their port automaton IDs, so two nodes can refer to the same game state.
+Every orange leaf repeats `aaa` forever.
+
+#### Payoff (1, 0, 0) — different responses at s3
+
+```mermaid
+flowchart LR
+  subgraph P["PRALINE · solution 1"]
+    direction TB
+    P0["s0"] -->|"aaa"| P1["s1"]
+    P1 -->|"aaa"| P1
+    P0 -.->|"baa"| P2["s2 · A1"]
+    P0 -.->|"aba / aab"| P3["s3 · A2, A3"]
+    P3 -->|"aba"| P6["s6 · A2, A3"]
+    P3 -.->|"aaa"| P4["s4 · A2"]
+    P6 -->|"aab"| P8["s8 · A2, A3"]
+    P6 -.->|"aaa"| P7["s7 · A3"]
+  end
+  subgraph C["CGES · port automaton"]
+    direction TB
+    C0["s0 · HS_0"] -->|"aaa"| C1["s1 · HS_1"]
+    C1 -->|"aaa"| C2["s1 · HS_2"]
+    C2 -->|"aaa"| C2
+    C0 -.->|"aba / aab"| C3["s3 · GS_0"]
+    C3 -->|"aaa"| C4["s4 · GS_3"]
+    C3 -.->|"aba"| C6["s6 · GS_4"]
+    C6 -->|"aab"| C8["s8 · GS_1"]
+  end
+  class P0,P1,C0,C1,C2 eq
+  class P2,P3,P4,P6,P7,P8,C3,C4,C6,C8 off
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+```
+
+Both strategies prescribe `aaa` to reach and stay at `s1`. If A2 or A3 switches to `b`,
+both moves lead to `s3`. Neither strategy can tell which player deviated.
+
+- **PRALINE** prescribes `aba` at `s3`, then `aab` at `s6` to reach `s8`.
+  Only A2 can divert the first response to `s4`, where A2 loses.
+  Only A3 can divert the second to `s7`, where A3 loses even though A2 wins.
+- **[CGES](docs/multipunish/original-100.dot)** prescribes `aaa` at `GS_0` to reach `s4`.
+  Only A2 can force `s6` instead. At `GS_4`, `aab` then takes play to `s8`.
+
+Thus neither losing player can profit, even by changing several moves. In particular,
+`s6` leaves **two suspects in PRALINE and only A2 in CGES** because the prescribed move at `s3` differs.
+
+#### Payoff (0, 1, 1) — different destinations from s6
+
+```mermaid
+flowchart LR
+  subgraph P["PRALINE · solution 3"]
+    direction TB
+    P0["s0"] -->|"aba"| P3["s3"]
+    P0 -.->|"aaa"| P1["s1 · A2"]
+    P3 -->|"bba"| P5["s5"]
+    P5 -->|"aaa"| P5
+    P3 -.->|"aba"| P6["s6 · A1"]
+    P6 -->|"aab"| P8["s8 · A1"]
+  end
+  subgraph C["CGES · port automaton"]
+    direction TB
+    C0["s0 · HS_0"] -->|"aba"| C3["s3 · HS_1"]
+    C3 -->|"bba"| C5["s5 · HS_2"]
+    C5 -->|"aaa"| C9["s5 · HS_3"]
+    C9 -->|"aaa"| C9
+    C3 -.->|"aba"| C6["s6 · GS_1"]
+    C6 -->|"aaa"| C7["s7 · GS_3"]
+  end
+  class P0,P3,P5,C0,C3,C5,C9 eq
+  class P1,P6,P8,C6,C7 off
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+```
+
+Both strategies prescribe `aba` then `bba` to reach `s5`, where A2 and A3 win.
+At `s3`, A1 can switch to `a` and reach `s6`. PRALINE prescribes `aab` to reach `s8`.
+The [CGES automaton](docs/multipunish/original.dot) prescribes `aaa` at `GS_1` to reach `s7`.
+Only A3 controls the choice at `s6`. Neither continuation lets A1 reach `s1`, so both preserve Nash equilibrium.
+
+<details>
+<summary>How the strategies were extracted and drawn</summary>
+
+The [game](data/models/multipunish.json) has nine states and 15 transitions.
+A local adaptation of PRALINE's arena builder skipped undefined joint moves before adding edges.
+The solver was unchanged. All labelled goal states are absorbing, so visiting a goal infinitely
+often is equivalent here to eventually staying there.
+
+We exported solutions 1 and 3 with PRALINE's strategy export option (3).
+The diagrams start at `s0`, combine each recommendation and its subsequent state observation
+into one edge, and translate `0/1` to `a/b`. Deviation labels come from the game transitions.
+The PRALINE exports also cover opening deviations by players who already win
+(A1 to `s2` and A2 to `s1`, respectively). The CGES automata shown here track deviations
+by losing players. A winner already has payoff one.
 
 </details>
 
