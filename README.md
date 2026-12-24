@@ -515,6 +515,71 @@ by losing players. A winner already has payoff one.
 
 </details>
 
+#### Matching PRALINE with punishment queries
+
+**One independent CGES query per payoff reproduces PRALINE's responses to every
+unilateral deviation by a losing player in these examples.** Both equilibrium
+paths and payoffs stay unchanged. Start each query from the original automaton
+for that payoff with `cges --game data/models/multipunish.json --query results`.
+
+| Payoff | Original punishment state | Change | Result |
+| --- | --- | --- | --- |
+| (1, 0, 0) | [GS_0 at s3](docs/multipunish/original-100.dot) | `aaa → aba` | [CGES output](docs/multipunish/punishment-100.dot) matches PRALINE solution 1 |
+| (0, 1, 1) | [GS_1 at s6](docs/multipunish/original.dot) | `aaa → aab` | [CGES output](docs/multipunish/punishment.dot) matches PRALINE solution 3 |
+
+IDs refer to the linked runs. Locate the state by its game state and incoming deviation
+if numbering changes. If the requested move is already prescribed, that response already matches.
+
+The diagrams overlay the two matching strategies. Each orange node shows the game state,
+the **shared suspects** and the resulting CGES state ID. Bold borders mark the queried
+game states. Dashed arrows show deviations. Repeated memory states at absorbing
+destinations are merged and each leaf repeats `aaa` forever.
+
+**(1, 0, 0) · PRALINE 1 and CGES after the query at s3**
+
+```mermaid
+flowchart TD
+  H["s0"] -->|"aaa"| W["s1"]
+  H -.->|"aba / aab"| Q["s3 · A2, A3 · GS_0"]
+  Q -->|"aba"| B["s6 · A2, A3 · GS_6"]
+  Q -.->|"aaa"| D["s4 · A2 · GS_7 / GS_9"]
+  B -->|"aab"| E["s8 · A2, A3 · GS_2"]
+  B -.->|"aaa"| F["s7 · A3 · GS_3 / GS_1"]
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+  class H,W eq
+  class Q,B,D,E,F off
+  style Q stroke-width:4px
+```
+
+Changing the recommendation at `s3` makes `s6` the prescribed successor.
+Both suspects remain possible there. CGES also selects `aab` at `s6` without a second query.
+The agreement extends to repeated deviations. A2 can divert play to `s4` and A3 to `s7`,
+but each still loses on their own branch.
+
+**(0, 1, 1) · PRALINE 3 and CGES after the query at s6**
+
+```mermaid
+flowchart LR
+  H["s0"] -->|"aba"| J["s3"]
+  J -->|"bba"| W["s5"]
+  J -.->|"aba"| Q["s6 · A1 · GS_2"]
+  Q -->|"aab"| E["s8 · A1 · GS_3"]
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+  class H,J,W eq
+  class Q,E off
+  style Q stroke-width:4px
+```
+
+After A1 deviates at `s3`, both strategies now reach `s8` instead of the original
+CGES destination `s7`. A1 still cannot reach `s1`.
+
+**Scope of the match.** We compared prescribed moves, observed successors and suspect sets
+from `s0` under unilateral deviations by losing players. The full graphs still differ.
+PRALINE also shows an opening deviation by the winner A1 to `s2` in solution 1
+and by the winner A2 to `s1` in solution 3. Neither branch appears in these CGES outputs.
+
 ### EVE and CGES on Multipunish
 
 Both tools found the same sequence of game states on each equilibrium
