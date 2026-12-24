@@ -549,6 +549,52 @@ python3 src/test/query.py build/install/cges/bin/cges
 
 ## Performance
 
+### Gossip benchmark with three runs per model
+
+We ran CGES on the seven [Gossip models](data/models/) in three consecutive
+passes, each from 2 to 8 players. Each of the 21 runs started a fresh JVM.
+All times are in **seconds**. The first three measurements are wall-clock
+times, including JVM startup and model loading. The last column gives the
+independent median of CGES's internal `Solving took ... overall` timer,
+converted to seconds from the rounded log entries.
+
+| Players | Assignments per run | Run 1 | Run 2 | Run 3 | Median wall time | Median solve time |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 | 2.814 | 4.486 | 2.767 | **2.814** | 1.397 |
+| 3 | 8 | 4.117 | 4.586 | 3.010 | **4.117** | 2.562 |
+| 4 | 16 | 6.290 | 6.449 | 4.884 | **6.290** | 4.976 |
+| 5 | 32 | 12.459 | 12.291 | 13.766 | **12.459** | 11.060 |
+| 6 | 64 | 28.731 | 29.603 | 22.918 | **28.731** | 26.750 |
+| 7 | 128 | 107.219 | 107.924 | 85.768 | **107.219** | 104.820 |
+| 8 | 256 | 543.430 | 603.543 | 450.872 | **543.430** | 540.780 |
+
+All runs completed and checked every Boolean payoff assignment. No equilibrium
+satisfied the global objective. It requires all gossip propositions to hold
+continuously from some point onward. Whenever they all hold, the model forces
+every agent to leave its labelled state on the next step. These timings
+therefore measure a complete search with no satisfying outcome.
+
+#### Test environment
+
+| Component | Configuration |
+| --- | --- |
+| System | Debian GNU/Linux 13, x86-64 |
+| CPU | Intel Xeon Platinum 8370C at 2.80 GHz, quota equivalent to 4 CPUs |
+| Memory | 16 GiB container limit, 12 GiB maximum Java heap |
+| Runtime | OpenJDK 21.0.13, `-Xmx12g -XX:ActiveProcessorCount=4` |
+| Software | CGES ([source snapshot](https://github.com/arfarhadi/CGES/tree/95fd875bd42dae41b4e4acfee8bf270fe931f120)), Owl 21.0, Oink, `GRAPH_SEARCH` |
+| Method | Sequential runs, no warm-up, default logging, no interactive queries or graph export |
+
+To repeat one run after installation, set `n` to the desired player count.
+
+```bash
+n=8
+time env JAVA_TOOL_OPTIONS="-Xmx12g -XX:ActiveProcessorCount=4" \
+  cges --game "data/models/gossip${n}.json" --rg-solver GRAPH_SEARCH
+```
+
+### Historical Gossip comparison
+
 The following benchmark figures are retained from the repository's earlier README. They compare CGES with [EVE](https://github.com/eve-mas/eve-parity) on the gossip protocol.
 
 | Players | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
