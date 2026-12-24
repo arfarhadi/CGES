@@ -551,24 +551,30 @@ python3 src/test/query.py build/install/cges/bin/cges
 
 ### Gossip benchmark with three runs per model
 
-We ran CGES on the seven [Gossip models](data/models/) in three consecutive
-passes, each from 2 to 8 players. Each of the 21 runs started a fresh JVM.
-All times are in **seconds**. The first three measurements are wall-clock
-times, including JVM startup and model loading. The last column gives the
-independent median of CGES's internal `Solving took ... overall` timer,
-converted to seconds from the rounded log entries.
+We measured **wall-clock time in seconds** from process launch to exit,
+including runtime startup, input loading and external solvers. Each median
+uses three fresh processes on the same machine. CGES ran three passes from
+2 to 8 players. EVE ran later, with three consecutive trials at each size.
 
-| Players | Assignments per run | Run 1 | Run 2 | Run 3 | Median wall time | Median solve time |
+CGES enumerates payoff assignments. EVE checks whether **any** equilibrium
+satisfies the property (E-Nash). The columns compare elapsed time for these
+two workflows on the same negative instances. Only the CGES solve column
+uses an internal timer, taken from the rounded `Solving took ... overall` log.
+
+| Players | CGES assignments | CGES runs 1 / 2 / 3 | CGES median wall | EVE runs 1 / 2 / 3 | EVE median wall | CGES median solve |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2 | 4 | 2.814 | 4.486 | 2.767 | **2.814** | 1.397 |
-| 3 | 8 | 4.117 | 4.586 | 3.010 | **4.117** | 2.562 |
-| 4 | 16 | 6.290 | 6.449 | 4.884 | **6.290** | 4.976 |
-| 5 | 32 | 12.459 | 12.291 | 13.766 | **12.459** | 11.060 |
-| 6 | 64 | 28.731 | 29.603 | 22.918 | **28.731** | 26.750 |
-| 7 | 128 | 107.219 | 107.924 | 85.768 | **107.219** | 104.820 |
-| 8 | 256 | 543.430 | 603.543 | 450.872 | **543.430** | 540.780 |
+| 2 | 4 | 2.814 / 4.486 / 2.767 | **2.814** | 0.501 / 0.835 / 0.905 | **0.835** | 1.397 |
+| 3 | 8 | 4.117 / 4.586 / 3.010 | **4.117** | 0.477 / 0.749 / 0.746 | **0.746** | 2.562 |
+| 4 | 16 | 6.290 / 6.449 / 4.884 | **6.290** | 0.608 / 0.648 / 0.992 | **0.648** | 4.976 |
+| 5 | 32 | 12.459 / 12.291 / 13.766 | **12.459** | 1.138 / 1.654 / 1.616 | **1.616** | 11.060 |
+| 6 | 64 | 28.731 / 29.603 / 22.918 | **28.731** | 4.262 / 3.485 / 3.419 | **3.485** | 26.750 |
+| 7 | 128 | 107.219 / 107.924 / 85.768 | **107.219** | 16.723 / 16.983 / 15.838 | **16.723** | 104.820 |
+| 8 | 256 | 543.430 / 603.543 / 450.872 | **543.430** | 116.257 / 141.064 / 144.596 | **141.064** | 540.780 |
 
-All runs completed and checked every Boolean payoff assignment. No equilibrium
+The [CGES models](data/models/) use `g_i` where the
+[EVE models](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src/experiments)
+use `!s_i`. Under this mapping the initial conditions, updates, individual
+goals and global property agree. All 42 runs completed. No equilibrium
 satisfied the global objective. It requires all gossip propositions to hold
 continuously from some point onward. Whenever they all hold, the model forces
 every agent to leave its labelled state on the next step. These timings
@@ -581,9 +587,10 @@ therefore measure a complete search with no satisfying outcome.
 | System | Debian GNU/Linux 13, x86-64 |
 | CPU | Intel Xeon Platinum 8370C at 2.80 GHz, quota equivalent to 4 CPUs |
 | Memory | 16 GiB container limit, 12 GiB maximum Java heap |
-| Runtime | OpenJDK 21.0.13, `-Xmx12g -XX:ActiveProcessorCount=4` |
-| Software | CGES ([source snapshot](https://github.com/arfarhadi/CGES/tree/95fd875bd42dae41b4e4acfee8bf270fe931f120)), Owl 21.0, Oink, `GRAPH_SEARCH` |
-| Method | Sequential runs, no warm-up, default logging, no interactive queries or graph export |
+| CGES runtime | OpenJDK 21.0.13, `-Xmx12g -XX:ActiveProcessorCount=4` |
+| CGES software | CGES ([source snapshot](https://github.com/arfarhadi/CGES/tree/95fd875bd42dae41b4e4acfee8bf270fe931f120)), Owl 21.0, Oink, `GRAPH_SEARCH` |
+| EVE software | [eve-parity 7a245c3](https://github.com/eve-mas/eve-parity/commit/7a245c3b24969729787ed672f4a9b8c872ec823d), Python 3.12.16, Spot 2.17.3, python-igraph 1.0.0, PGSolver 5.0 (OCaml 4.14.2) |
+| Method | Sequential processes, default logging, no interactive queries or graph export |
 
 To repeat one run after installation, set `n` to the desired player count.
 
@@ -591,6 +598,14 @@ To repeat one run after installation, set `n` to the desired player count.
 n=8
 time env JAVA_TOOL_OPTIONS="-Xmx12g -XX:ActiveProcessorCount=4" \
   cges --game "data/models/gossip${n}.json" --rg-solver GRAPH_SEARCH
+```
+
+For EVE, run the following from `eve-py/src` with the Spot environment
+active and PGSolver installed at `../pgsolver/bin/pgsolver`.
+
+```bash
+n=8
+time python main.py e "experiments/gossip_protocol_enash${n}.rml"
 ```
 
 ### Historical Gossip comparison
