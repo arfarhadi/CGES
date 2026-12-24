@@ -569,35 +569,40 @@ Both tools find **(0,0,1,1)**. The green paths show the same play in
 the game. The two states `HS_1` and `HS_2` on the right both represent
 `s1`, so the extra step in the automaton does not change the outcome.
 
-![EVE's witness moves from s0 to s1 and loops. CGES shows the same play and responses through s2 to s5 and through s3 to s6.](docs/ambiguous/revealed-comparison.svg)
+![Both paths loop at s1. After A1 deviates, the reconstructed EVE response reaches s4 and CGES reaches s5. Both reach s6 after A2 deviates.](docs/ambiguous/revealed-comparison.svg)
 
-**Left — EVE.** The default non-emptiness check on
-[revealed.rml](docs/ambiguous/revealed.rml) returned `YES` with winning
-coalition A3 and A4. Its entire witness graph (`L_sigma`) has two edges,
-`s0 → s1` and `s1 → s1`, both labeled `(a,a,a,a)` in order A1, A2, A3, A4.
-EVE checked punishment regions but did not include specific responses
-in this graph. We captured the edges before plotting and used the same
-local prefix-printing correction described above to verify the lasso.
+Dashed arrows mark unilateral deviations. Solid orange arrows show the
+responses. Joint moves list actions in order A1, A2, A3, A4.
 
-**Right — CGES.** The [port automaton](docs/ambiguous/revealed-pa.svg)
-shows which responses CGES selected. Dashed arrows mark unilateral
-deviations and solid orange arrows show the prescribed continuations.
-The [comparison diagram](docs/ambiguous/revealed-comparison.dot) retains
-all nine states and eleven transitions from the
-[CGES DOT output](docs/ambiguous/revealed-pa.dot).
+**Left — EVE witness with reconstructed punishments.** The default check
+on [revealed.rml](docs/ambiguous/revealed.rml) returned `YES` with winners
+A3 and A4. Only the green edges belong to EVE's witness graph (`L_sigma`).
+EVE checked punishment regions without exporting the response moves.
+We captured the edges before plotting and verified the lasso with the
+prefix-printing correction described above.
+
+For the orange branches, we chose `a` for A4 at both response states,
+as in the hidden example. Here A3 can identify a unilateral deviator
+from the state alone and play `a` at `s2` or `b` at `s3`.
+
+**Right — CGES port automaton.** The orange branches come directly from
+the [CGES output](docs/ambiguous/revealed-pa.dot). The
+[comparison diagram](docs/ambiguous/revealed-comparison.dot) preserves all
+nine states and eleven transitions of the [automaton](docs/ambiguous/revealed-pa.svg).
 
 **Why this is a Nash equilibrium.** At `HS_0`, the move `(a,a,a,a)` takes
 the game to `s1`. The automaton advances from `HS_1` to `HS_2` and loops
 there while the game stays at `s1`. A3 and A4 already achieve their goals,
 so neither can improve on the payoff **(0,0,1,1)**. Only A1 and A2 could gain.
 
-| Who changes the opening move? | Observed state | Prescribed response in this run | Why the deviator still gets 0 |
+| Deviation | Reconstructed EVE response | CGES response | Why the deviator still gets 0 |
 | --- | --- | --- | --- |
-| A1 plays `b` | `GS_3 · s2` | `(a,a,a,b)` reaches `s5` | A1 needs `s6` or `s7`. |
-| A2 plays `b` | `GS_0 · s3` | `(a,a,b,a)` reaches `s6` | A2 needs `s4` or `s5`. |
+| A1 switches to `b`, reaching `s2` | `(a,a,a,a)` → `s4` | `GS_3` chooses `(a,a,a,b)` → `s5` | A1 needs `s6` or `s7`. |
+| A2 switches to `b`, reaching `s3` | `(a,a,b,a)` → `s6` | `GS_0` chooses `(a,a,b,a)` → `s6` | A2 needs `s4` or `s5`. |
 
-A1 and A2 have only one available action after the opening move, and
-both `s5` and `s6` are absorbing. Even changing a deviator's entire
+At `s2`, A4's choice changes the destination from `s4` to `s5` while
+A3's action keeps A1 from winning in either case. A1 and A2 have only
+one available action after the opening move, and all three destinations are absorbing. Even changing a deviator's entire
 continuation cannot improve its payoff. The distinct states `s2` and `s3`
 let A3 choose the correct response using only the observed state history.
 

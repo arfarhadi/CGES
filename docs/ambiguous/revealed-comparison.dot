@@ -4,13 +4,25 @@ node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=14,penwid
 edge [fontname="DejaVu Sans Mono",fontsize=12,penwidth=1.7,arrowsize=.75]
 graph [fontname="DejaVu Sans Bold",fontsize=16,fontcolor="#153857",color="#b6cadd",style=rounded,margin=0]
 subgraph cluster_eve {
-  label="EVE  ·  witness"; margin=17
+  label="EVE  ·  witness + reconstructed punishments"; margin=17
   node [color="#086956",fontcolor="#086956",fillcolor="#e2f6ef",width=1.1]
   edge [color="#086956",fontcolor="#086956"]
   e0 [label="s0"]
   e1 [label="s1"]
+  node [color="#994708",fontcolor="#994708",fillcolor="#fff1db"]
+  e2 [label="s2  ·  A1"]
+  e3 [label="s3  ·  A2"]
+  e4 [label="s4"]
+  e6 [label="s6"]
+  e0 -> e2 [label=" A1  (b,a,a,a) ",style=dashed,color="#994708",fontcolor="#994708"]
   e0 -> e1 [label=" (a,a,a,a) "]
+  e0 -> e3 [label=" A2  (a,b,a,a) ",style=dashed,color="#994708",fontcolor="#994708"]
   e1 -> e1 [label=" (a,a,a,a) "]
+  edge [color="#994708",fontcolor="#994708"]
+  e2 -> e4 [label=" (a,a,a,a) "]
+  e3 -> e6 [label=" (a,a,b,a) "]
+  e4 -> e4 [label=" (a,a,a,a) "]
+  e6 -> e6 [label=" (a,a,a,a) "]
 }
 subgraph cluster_cges {
   label="CGES  ·  port automaton"; margin=17
