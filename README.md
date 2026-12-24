@@ -925,6 +925,86 @@ python models.py
 python bench.py
 ```
 
+### PRALINE, CGES and EVE on Figures 10 and 11
+
+All three tools found a pure Nash equilibrium with payoff `(0,0,1)` at every size in Figure 10.
+In Figure 11, **only EVE found an equilibrium**. The difference turns on what the players can observe after a deviation.
+
+We tested all 16 [EVE benchmark models](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src/experiments)
+with no payoff restriction. Alice wants `F p`, Bob wants `F q` and Charlie wants `G !(p | q)`.
+Payoffs follow that order, so `(0,0,1)` means that neither proposition ever occurs.
+Each table reports **median wall-clock seconds over three runs**. All three repetitions agreed on each answer.
+
+#### Figure 10 — distinguishable deviations
+
+In `bisim_ne1.rml` through `bisim_ne8.rml`, Alice and Bob can choose matching actions at the start.
+For a fixed recommendation, a unilateral switch by Alice and one by Bob lead to different successor states.
+Charlie can therefore identify whom to punish from the observed state and prevent that player from reaching their goal.
+All three tools returned `(0,0,1)`.
+
+| Game states | PRALINE (s) | CGES (s) | EVE (s) |
+| ---: | ---: | ---: | ---: |
+| 6 | 0.185 | 3.739 | 1.202 |
+| 9 | 0.493 | 3.417 | 2.388 |
+| 12 | 0.701 | 4.182 | 4.929 |
+| 15 | 1.158 | 4.319 | 10.513 |
+| 18 | 1.581 | 5.454 | 18.977 |
+| 21 | 1.643 | 4.946 | 25.175 |
+| 24 | 2.226 | 6.400 | 35.366 |
+| 27 | 2.658 | 5.934 | 50.916 |
+
+#### Figure 11 — indistinguishable deviations
+
+In `bisim_none1.rml` through `bisim_none8.rml`, PRALINE and CGES found **no pure Nash equilibrium**.
+EVE returned `(0,0,1)` at every size.
+
+| Game states | PRALINE (s) | CGES (s) | EVE (s) |
+| ---: | ---: | ---: | ---: |
+| 5 | 0.299 | 3.521 | 0.786 |
+| 8 | 0.382 | 3.518 | 1.411 |
+| 11 | 0.489 | 3.739 | 2.348 |
+| 14 | 0.804 | 3.806 | 4.290 |
+| 17 | 1.159 | 4.692 | 7.072 |
+| 20 | 1.080 | 3.924 | 10.319 |
+| 23 | 1.309 | 4.278 | 13.124 |
+| 26 | 1.552 | 4.514 | 19.187 |
+
+#### Why the answers differ
+
+Consider the five-state game with actions named as in the CGES encoding.
+If Alice and Bob both play `a` at `s0`, the game reaches the safe state `s2`.
+If either switches to `b` alone, both deviations produce the same state history, `s0 → s1`.
+
+At `s1`, Charlie faces two incompatible requirements.
+
+- If Charlie plays `a` or `b`, Alice can choose a response that reaches `p`.
+- If Charlie plays `c` or `d`, Bob can choose a response that reaches `q`.
+
+With pure strategies, a deviator can predict Charlie's prescribed action from the strategy profile.
+PRALINE and CGES use state histories, so Charlie must choose the same action for both possible deviators.
+No action blocks both. Starting with mismatched actions also fails in this game because Charlie can
+unilaterally steer the next move to safety if the prescribed outcome would visit `p` or `q`.
+
+EVE's joint-action history distinguishes the two deviations. Charlie can play `c` or `d` after Alice deviates
+and `a` or `b` after Bob deviates. Either punishment keeps the actual deviator from winning.
+See [Ambiguous Deviation](#ambiguous-deviation) for the strategy definitions and references.
+
+#### Timing and comparability
+
+We ran 144 fresh processes sequentially, rotating tool order between repetitions.
+Timing included startup, parsing and external solvers, with no strategy export.
+The host ran Debian 13 on an Intel Xeon Platinum 8370C with a four-CPU quota and 16 GiB of RAM.
+We used [PRALINE](https://github.com/romainbrenguier/Praline/tree/430b2ceb30166cb5fcb77cda99387bbe7d296277) (OCaml 4.14.2),
+CGES (parser from `a2e23db`, OpenJDK 21, `GRAPH_SEARCH`) and EVE (`7a245c3`, Python 3.12, `n`).
+
+PRALINE had the lowest median on all 16 inputs. CGES first overtook EVE at 12 states in Figure 10
+and 14 states in Figure 11. These measurements include different amounts of work.
+CGES checked all eight payoffs, while EVE could stop at the first successful coalition.
+PRALINE solved Büchi objectives prepared offline by recording whether each proposition had occurred
+and whether both had remained absent. These flags reveal only state history.
+The tables count original game states, before adding the flags. For example, the 27-state game
+had 61 reachable states in PRALINE. Input conversion was excluded for all tools.
+
 ### Historical Gossip comparison
 
 The following benchmark figures are retained from the repository's earlier README. They compare CGES with [EVE](https://github.com/eve-mas/eve-parity) on the gossip protocol.
