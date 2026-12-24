@@ -100,7 +100,9 @@ public final class ExplicitParser {
                                             }).toList());
         }
         return new ExplicitGame<>(gameName, Set.copyOf(agents.values()), propositions, initialState, states.build(),
-                        transitions.build(), labels.build()::get);
+                        transitions.build(), labels.build()::get,
+                        LtlParser.parse(json.has("goal") ? json.getAsJsonPrimitive("goal").getAsString() : "true",
+                                        propositions));
     }
 
     private static Stream<JsonElement> stream(JsonArray array) {

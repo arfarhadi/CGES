@@ -608,6 +608,67 @@ n=8
 time python main.py e "experiments/gossip_protocol_enash${n}.rml"
 ```
 
+### Gifford replica control
+
+Each cell for a tool reports **median wall time in seconds** over three fresh
+processes in the [Gossip test environment](#test-environment). The 72
+[recorded runs](data/models/gifford/times.csv) alternated CGES and EVE
+sequentially. Timing includes startup, input parsing and external solvers.
+CGES used the same build with the explicit JSON parser fix in this revision.
+Previously, explicit games always used `true` for the global goal. The
+[regression test](src/test/explicit_goal.py) checks both properties and the
+default when the goal is absent.
+
+| Players | States | Joint moves across states | CGES FG (s) | EVE FG (s) | CGES GF (s) | EVE GF (s) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 3 | 8 | 2.767 | 0.428 | 3.050 | 0.431 |
+| 3 | 4 | 20 | 3.731 | 0.799 | 5.083 | 0.457 |
+| 4 | 5 | 48 | 5.805 | 1.178 | 8.319 | 0.879 |
+| 5 | 6 | 112 | 12.520 | 3.437 | 13.947 | 1.674 |
+| 6 | 7 | 256 | 42.360 | 13.926 | 53.375 | 5.839 |
+| 7 | 8 | 576 | 289.874 | 56.592 | 289.917 | 36.089 |
+
+Both tools agreed in every completed run. The two columns per tool vary
+only the global property. Player i always wants `G F (si & X s0)`, meaning
+that its turn ends with a return to s0 infinitely often.
+
+- **FG — No.** `F G !(s1 | ... | sn)` requires staying at s0 eventually.
+  Every visit to s0 forces s1 next, so no play can satisfy it.
+- **GF — Yes.** `G F s0` holds on every play. A strict majority of yes votes
+  returns the game to s0, and a failed vote advances to the next player.
+  The last turn always returns to s0. An equilibrium can rotate the turn
+  that ends each round, giving every player payoff 1. On earlier turns
+  only the current player votes yes, and on the selected turn all vote yes.
+  No player can improve on 1.
+
+CGES enumerates all 2^n payoff assignments. EVE's existential query can
+stop at the first witness. The GF timings therefore include different
+amounts of search. The table compares end-to-end commands, and model
+generation and equivalence checks are excluded.
+
+The [models and scripts](data/models/gifford/) use EVE's
+[Gifford experiments](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src/experiments)
+for FG. For GF we replaced only the property. EVE's separate six-player
+`examples/gifford` also changes individual goals to `G F s0`.
+For both properties and every size from 2 through 8, the checker compared
+the initial state, labels and every (source, joint vote, destination)
+triple with EVE's generated arena. Spot checked LTL equivalence for all
+individual goals and the global property. The eight-player models passed
+with 9 states and 1,280 transitions. Timing stopped before the first
+eight-player run completed, so there is no median for that size.
+
+To reproduce the checks and timings, activate EVE's Python environment,
+install CGES with the parser fix and set `CGES` to the absolute executable
+path. The benchmark writes `rerun.csv` in the model directory.
+
+```bash
+export EVE_SRC=/absolute/path/to/eve/eve-py/src
+export CGES=/absolute/path/to/bin/cges
+cd data/models/gifford
+python models.py
+python bench.py
+```
+
 ### Historical Gossip comparison
 
 The following benchmark figures are retained from the repository's earlier README. They compare CGES with [EVE](https://github.com/eve-mas/eve-parity) on the gossip protocol.

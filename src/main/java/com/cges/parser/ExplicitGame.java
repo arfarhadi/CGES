@@ -28,9 +28,18 @@ final class ExplicitGame<S> implements ConcurrentGame<S> {
     private final Set<S> states;
     private final List<String> atomicPropositions;
     private final Function<S, Set<String>> labels;
+    private final LabelledFormula goal;
 
     public ExplicitGame(String name, Collection<Agent> agents, List<String> atomicPropositions, S initialState,
                     Set<S> states, SetMultimap<S, Transition<S>> transitions, Function<S, Set<String>> labels) {
+        this(name, agents, atomicPropositions, initialState, states, transitions, labels,
+                        LabelledFormula.of(BooleanConstant.TRUE, atomicPropositions));
+    }
+
+    public ExplicitGame(String name, Collection<Agent> agents, List<String> atomicPropositions, S initialState,
+                    Set<S> states, SetMultimap<S, Transition<S>> transitions, Function<S, Set<String>> labels,
+                    LabelledFormula goal) {
+        this.goal = goal;
         this.name = name;
         assert states.containsAll(transitions.keys());
         assert transitions.values().stream().map(Transition::destination).allMatch(states::contains);
@@ -89,7 +98,7 @@ final class ExplicitGame<S> implements ConcurrentGame<S> {
 
     @Override
     public LabelledFormula goal() {
-        return LabelledFormula.of(BooleanConstant.TRUE, atomicPropositions);
+        return goal;
     }
 
     public static final class MapMove implements Move, DotFormatted {

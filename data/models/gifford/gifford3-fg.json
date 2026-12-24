@@ -1,0 +1,230 @@
+{
+  "name": "gifford3-fg",
+  "type": "explicit",
+  "ap": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "goal": "F G !(s1 | s2 | s3)",
+  "agents": {
+    "RM1": {
+      "goal": "G F (s1 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM2": {
+      "goal": "G F (s2 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM3": {
+      "goal": "G F (s3 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    }
+  },
+  "arena": {
+    "initial": "s0",
+    "states": {
+      "s0": {
+        "labels": [
+          "s0"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s1"
+          }
+        ]
+      },
+      "s1": {
+        "labels": [
+          "s1"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s2": {
+        "labels": [
+          "s2"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s3": {
+        "labels": [
+          "s3"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7046 @@
+{
+  "name": "gifford7-gf",
+  "type": "explicit",
+  "ap": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+  ],
+  "goal": "G F s0",
+  "agents": {
+    "RM1": {
+      "goal": "G F (s1 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM2": {
+      "goal": "G F (s2 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM3": {
+      "goal": "G F (s3 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM4": {
+      "goal": "G F (s4 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM5": {
+      "goal": "G F (s5 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM6": {
+      "goal": "G F (s6 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    },
+    "RM7": {
+      "goal": "G F (s7 & X s0)",
+      "payoff": "?",
+      "actions": [
+        "no",
+        "yes"
+      ]
+    }
+  },
+  "arena": {
+    "initial": "s0",
+    "states": {
+      "s0": {
+        "labels": [
+          "s0"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s1"
+          }
+        ]
+      },
+      "s1": {
+        "labels": [
+          "s1"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s2": {
+        "labels": [
+          "s2"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s3"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s3": {
+        "labels": [
+          "s3"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s4": {
+        "labels": [
+          "s4"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s5": {
+        "labels": [
+          "s5"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s6": {
+        "labels": [
+          "s6"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s7"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "no"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      },
+      "s7": {
+        "labels": [
+          "s7"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "no",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "no",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "no",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "no",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "no",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "no",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          },
+          {
+            "actions": {
+              "RM1": "yes",
+              "RM2": "yes",
+              "RM3": "yes",
+              "RM4": "yes",
+              "RM5": "yes",
+              "RM6": "yes",
+              "RM7": "yes"
+            },
+            "to": "s0"
+          }
+        ]
+      }
+    }
+  }
+}
