@@ -580,6 +580,89 @@ from `s0` under unilateral deviations by losing players. The full graphs still d
 PRALINE also shows an opening deviation by the winner A1 to `s2` in solution 1
 and by the winner A2 to `s1` in solution 3. Neither branch appears in these CGES outputs.
 
+#### Equilibrium queries for both zero-payoff solutions
+
+PRALINE solutions **2** and **5** both give `(0,0,0)` in
+[Multipunish](data/models/multipunish.json). **The standard query session reproduced
+solution 2. Reproducing solution 5 in this experiment required a local change to retain
+earlier restrictions.** The two results below are not independent queries supported
+by the current CLI.
+
+We selected `[A1:L,A2:L,A3:L]` with `GRAPH_SEARCH`. Our starting strategy played
+`aab` at `s0`, then `aaa` at `s3` and stayed at `s4`. Both PRALINE strategies
+open with `aba`. This matters even though both openings reach `s3` because switching
+to `aaa` at the opening identifies A2 after `aba` and A3 after `aab`.
+
+Each diagram shows the behavior shared by the indicated CGES result and PRALINE
+from `s0`. Green marks equilibrium play. Dashed arrows show unilateral deviations,
+orange nodes name the suspect, and solid arrows give the prescribed moves.
+Each leaf repeats `aaa` forever. We merge memory states with identical absorbing behavior.
+
+**Solution 2 · standard query at HS_0**
+
+Request `aba` instead of `aab` at `s0` (option 2 in this run). The result keeps
+`aaa` at `s3`. If the opening already uses `aba` and the path ends at `s4`,
+check the punishment at `s6` before requesting any change.
+
+```mermaid
+flowchart LR
+  H["s0"] -->|"aba"| J["s3"]
+  H -.->|"aaa"| X["s1 · A2"]
+  J -->|"aaa"| W["s4"]
+  J -.->|"aba"| Y["s6 · A2"]
+  Y -->|"aab"| Z["s8 · A2"]
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+  class H,J,W eq
+  class X,Y,Z off
+```
+
+Only A2 can change the outcome unilaterally on this path. At the opening A2 reaches
+`s1`, where only A1 wins. At `s3` A2 can reach `s6`, but A3 then chooses `b`
+and sends play to `s8`. Neither deviation gives A2 `s5` or `s7`.
+
+**Solution 5 · local experiment with cumulative equilibrium queries**
+
+```mermaid
+flowchart LR
+  H["s0"] -->|"aba"| J["s3"]
+  H -.->|"aaa"| X["s1 · A2"]
+  J -->|"aba"| K["s6"]
+  J -.->|"aaa"| Y["s4 · A2"]
+  J -.->|"bba"| Z["s5 · A1"]
+  K -->|"aab"| W["s8"]
+  K -.->|"aaa"| V["s7 · A3"]
+  classDef eq fill:#dcfce7,stroke:#15803d,color:#123825
+  classDef off fill:#ffedd5,stroke:#c2410c,color:#642509
+  class H,J,K,W eq
+  class X,Y,Z,V off
+```
+
+Here `s6` moves from punishment to equilibrium play. A1 can reach `s5` but needs
+`s1`. A2 can reach `s1` or `s4` but needs `s5` or `s7`. A3 can reach `s7`
+but needs `s2` or `s5`. All destinations are absorbing, so no further unilateral
+move can improve the deviator's payoff.
+
+**Why one request at s3 did not suffice.** The standard [query session](src/main/java/com/cges/QuerySession.java)
+starts every query from the original solution. A [run graph restriction](src/main/java/com/cges/graph/RunGraph.java)
+applies to one internal run state. Two run states can represent `s3` with different
+Büchi automaton states. In the standard run, requesting `aba` at `HS_1` allowed the
+solver to use the other copy and still play `aaa` at `s3`.
+
+For the local experiment we reused each returned graph and strategy and accumulated
+the move restrictions by run state. The solver itself was unchanged.
+
+| Step | Restriction added | Equilibrium path after solving |
+| --- | --- | --- |
+| 1 | Require `aba` at `s0` | `s0 → s3 → s4` (solution 2) |
+| 2 | Require `aba` at the current copy of `s3` | `s0 → s3 → s4` via the other copy |
+| 3 | Require `aba` at that second copy too | `s0 → s3 → s6 → s8` (solution 5) |
+
+Both copies appeared as `HS_1` in their respective exports. The final solver chose
+`aab` at `s6` without another query. This experiment establishes that the two
+strategies can be recovered with accumulated constraints. It does not rule out
+a different initial solution or solver choice yielding solution 5 directly.
+
 ### EVE and CGES on Multipunish
 
 Both tools found the same sequence of game states on each equilibrium
