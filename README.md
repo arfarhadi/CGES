@@ -412,41 +412,56 @@ No equilibrium for this payoff under the restriction
 
 ### EVE and CGES on Multipunish
 
-For both payoffs, the two tools found the same sequence of game states
-on the equilibrium path. The difference becomes visible after a deviation.
-On the left, [EVE](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src)
-checks punishment regions and returns a witness graph from which it
-extracts a lasso (a finite prefix followed by a repeating cycle). On the
-right, the original CGES port automaton also prescribes the moves to play
-after a deviation.
+Both tools found the same sequence of game states on each equilibrium
+path. The diagrams compare how a strategy can respond when a losing
+player tries to change that outcome.
 
-Read joint moves in `(A1, A2, A3)` order. Green shows equilibrium behavior.
-Dashed orange arrows mark deviations and solid orange arrows show the
-prescribed responses. A gray branch lies outside the selected EVE lasso.
+**Left — [EVE](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src) witness with reconstructed punishments.**
+EVE checked punishment regions and returned a witness graph. We added
+one possible set of responses consistent with its joint-action history
+semantics. **Right — CGES port automaton.** The responses come directly
+from the original CGES output.
+
+Read moves in `(A1, A2, A3)` order. Green shows equilibrium behavior.
+Dashed orange arrows mark deviations by a losing player. Solid orange
+arrows show the responses. On the left, a label such as `s6 · A2` means
+that the strategy remembers A2 deviated. The diagrams omit moves to
+the extra sink described below, where every player loses.
 
 #### Payoff (0, 1, 1) — two ways to reach s3
 
-![EVE offers two moves from s0 to s3. CGES selects one and shows how to respond to A1's deviation at s3.](docs/multipunish/eve/011.svg)
+![After A1 deviates at s3, the reconstructed response leads through s6 to s8. CGES takes s6 to s7.](docs/multipunish/eve/011.svg)
 
 Both paths visit `s0 → s3 → s5` and stay at `s5`, satisfying A2 and A3.
-The [EVE witness](docs/multipunish/eve/011.dot) admits both `(a,b,a)` and
-`(a,a,b)` on the first step. The [CGES automaton](docs/multipunish/original.dot)
-selects `(a,b,a)`. At `s3` it prescribes `(b,b,a)`. If A1 switches to `a`,
-the game reaches `s6`. The response `(a,a,a)` leads to `s7` and keeps the
-play there. A1 still cannot satisfy `F G s1`.
+The [left diagram](docs/multipunish/eve/011.dot) retains both opening
+moves from EVE's witness, `(a,b,a)` and `(a,a,b)`. The
+[CGES automaton](docs/multipunish/original.dot) selects `(a,b,a)`.
+
+At `s3`, A1 can change the prescribed `(b,b,a)` to `(a,b,a)`, reaching
+`s6`. Our reconstruction chooses `(a,a,b)` there and reaches `s8`.
+CGES chooses `(a,a,a)` and reaches `s7`. Both destinations are absorbing.
+A1 cannot satisfy `F G s1` in either case.
 
 #### Payoff (1, 0, 0) — two possible deviators
 
-![The EVE lasso stays at s1. CGES shows the joint response at s3 and a further response at s6.](docs/multipunish/eve/100.svg)
+![The reconstruction distinguishes A2 and A3 at s3 and s6. CGES uses one response at s3 for both suspects.](docs/multipunish/eve/100.svg)
 
 Both paths use `(a,a,a)` to reach `s1` and stay there. Only A1 wins.
-The gray branch to `s3` in the [EVE witness](docs/multipunish/eve/100.dot)
-has no continuation in that graph. In the [CGES automaton](docs/multipunish/original-100.dot),
-either A2 or A3 could have caused this transition. At `GS_0`, the same
-response `(a,a,a)` leads to `s4` and keeps both agents from winning.
-If A2 deviates again with `(a,b,a)`, play reaches `GS_4` at `s6`.
-The prescribed `(a,a,b)` takes play to `s8`, preventing A2 from reaching
-`s7`. This is the response explored in the punishment query above.
+EVE's witness also contains the two moves to `s3`, outside the selected
+lasso. The [left diagram](docs/multipunish/eve/100.dot) separates those
+moves by deviator and adds the following continuations.
+
+| Opening deviation | Reconstructed response at `s3` | What happens at `s6`? |
+| --- | --- | --- |
+| A2 plays `b`, giving `(a,b,a)` | `(a,a,a)` leads to `s4`. A2 can deviate again with `(a,b,a)` to reach `s6`. | `(a,a,b)` leads to `s8`. A2 reaches neither `s5` nor `s7`. |
+| A3 plays `b`, giving `(a,a,b)` | `(a,b,a)` leads to `s6`. | `(a,a,a)` leads to `s7`. If A3 switches to `b`, play reaches `s8`. Neither outcome gives A3 `s2` or `s5`. |
+
+The [CGES automaton](docs/multipunish/original-100.dot) observes the
+same state history `s0 → s3` after either opening deviation. At `GS_0`
+it prescribes `(a,a,a)` for both suspects. Only A2 can then force `s6`,
+where `GS_4` prescribes `(a,a,b)` to reach `s8`. Both strategies keep
+each unilateral deviator's payoff at zero, even if the player deviates
+again.
 
 <details>
 <summary>Model translation and witness extraction</summary>
@@ -462,7 +477,7 @@ not establish full equivalence of the two game models.
 
 Unmodified EVE returned YES in both runs. To extract the lassos locally,
 we corrected a vertex lookup in `find_prefix` to use vertex names consistently.
-The diagrams redraw EVE's `E_sigma` and the original CGES automata with
+The diagrams extend EVE's `E_sigma` and show the original CGES automata with
 shortened state labels. Repeated game states on the right can represent
 different automaton states.
 

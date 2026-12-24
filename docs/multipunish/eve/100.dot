@@ -1,12 +1,27 @@
 digraph G {
- graph [bgcolor="white",pad=.22,nodesep=.55,ranksep=.46,fontname="DejaVu Sans Bold",fontsize=17,fontcolor="#142f46",labelloc=t,label="Multipunish    /    payoff  (1, 0, 0)     •     A1, A2, A3"]
+ graph [bgcolor="white",pad=.22,nodesep=.34,ranksep=.46,fontname="DejaVu Sans Bold",fontsize=17,fontcolor="#142f46",labelloc=t,label="Multipunish    /    payoff  (1, 0, 0)     •     A1, A2, A3"]
  node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=13,color="#138277",fillcolor="#e2f6f1",fontcolor="#094b48",penwidth=1.6,width=1.12,height=.49]
  edge [fontname="DejaVu Sans Mono",fontsize=12,color="#158479",fontcolor="#095e54",penwidth=1.8,arrowsize=.72]
- subgraph cluster_e {label="EVE   /   witness graph";margin=22;style="rounded";color="#b7cbdc";fontsize=15
+ subgraph cluster_e {label="EVE  ·  witness + reconstructed punishments";margin=22;style="rounded";color="#b7cbdc";fontsize=15
  e0[label="s0"];
- e1[label="s1"]; e2[label="s3",color="#91a2b1",fillcolor="#f2f5f8",fontcolor="#64717d"]
- e0->e1[label=" (a,a,a)"];e1->e1[label=" (a,a,a)"];e0->e2[label=" (a,b,a)
- (a,a,b)",color="#91a2b1",fontcolor="#64717d",style=dotted]
+ e1[label="s1"]
+ e0->e1[label=" (a,a,a)"]; e1->e1[label=" (a,a,a)"]
+ node [fillcolor="#fff0db",color="#bc600f",fontcolor="#88430a"]
+ edge [color="#bc600f",fontcolor="#974600"]
+ h2[label="s3  ·  A2"]; h3[label="s3  ·  A3"]
+ r2[label="s6  ·  A2"]; r3[label="s6  ·  A3"]
+ e4[label="s4"]; e7[label="s7"]; e8[label="s8"]
+ e0->h2[label=" (a,b,a)",style=dashed]
+ e0->h3[label=" (a,a,b)",style=dashed]
+ h2->e4[label=" (a,a,a)"]
+ h2->r2[label=" (a,b,a)",style=dashed]
+ h3->r3[label=" (a,b,a)"]
+ r2->e8[label=" (a,a,b)"]
+ r3->e8[label=" (a,a,b)",style=dashed]
+ r3->e7[label=" (a,a,a)"]
+ e4->e4[label=" (a,a,a)"]
+ e7->e7[label=" (a,a,a)"]
+ e8->e8[label=" (a,a,a)"]
  }
  subgraph cluster_c {label="CGES   /   port automaton";margin=22;style="rounded";color="#b7cbdc";fontsize=15
  c0[label="HS_0  ·  s0"]
