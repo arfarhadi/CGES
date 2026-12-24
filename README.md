@@ -1037,6 +1037,59 @@ no alternative moves. A failed, invalid or cancelled query leaves the latest PA 
 all earlier restrictions intact. Use `quit` and start a new session to revisit an earlier
 choice. Restrictions are not saved across sessions.
 
+#### When a restricted state disappears and returns
+
+**A cumulative restriction survives even when its state disappears from the current port automaton.**
+In this separate [Multipunish](data/models/multipunish.json) run, all three equilibria
+have payoff `(0,0,0)`. The game state `s3` remains visible throughout. What disappears
+is one particular **run state**, which pairs a history state with Büchi automaton memory.
+
+We kept the opening `aab` in this run. In the cumulative session above, select
+`[A1:L,A2:L,A3:L]` and go straight to the equilibrium state at `s3`.
+We entered `HS_1`, then `1` twice, once per diagram, checking that option 1 was
+`aba` each time. Solver choices and IDs can vary. The same printed ID refers to
+different internal states in the first two diagrams.
+
+| Port automaton | Internal state at `HS_1` | Main move there | Stored restrictions | Equilibrium path |
+| --- | --- | --- | --- | --- |
+| Initial | A | `aaa` | None | `s0 → s3 → s4` |
+| After query 1 | B | `aaa` | A → `aba` | `s0 → s3 → s4` |
+| After query 2 | A | `aba` | A → `aba`, B → `aba` | `s0 → s3 → s6 → s8` |
+
+Blue and purple highlight **A** and **B**, two different Büchi memories at `s3`.
+Green marks the other equilibrium states. Orange nodes show punishments and their
+suspects. Dashed arrows mark deviations. Read `aba` as `(a,b,a)` in agent order.
+
+**[Initial automaton](docs/multipunish/return/pa0.dot) · A prescribes `aaa`**
+
+![Blue A at s3 prescribes aaa to s4.](docs/multipunish/return/pa0.svg)
+
+**[Query 1](docs/multipunish/return/pa1.dot) · Request `aba` at A**
+
+![Purple B replaces A at s3 and still prescribes aaa to s4.](docs/multipunish/return/pa1.svg)
+
+The solver can use B because only A is restricted. The first request succeeds
+even though the equilibrium path is unchanged. The restriction does not require
+the solution to visit A.
+
+**[Query 2](docs/multipunish/return/pa2.dot) · Request `aba` at B**
+
+![Blue A returns and now prescribes aba to s6, followed by aab to s8.](docs/multipunish/return/pa2.svg)
+
+The second request targets B. When A returns, **the first request** determines
+its move. Play now reaches `s8` and stays there. As at `s4`, all three agents lose.
+
+**How we checked the return.** [RunGraph](src/main/java/com/cges/graph/RunGraph.java)
+copies the existing `forced` map when adding a restriction. Its keys are complete
+`RunState` values. [QuerySession](src/main/java/com/cges/QuerySession.java) carries
+the updated graph forward after each successful cumulative query. Exporting a new
+diagram changes the visible state IDs without pruning that map.
+
+Temporary diagnostic logging compared the first key with the run states in each
+new export using Java equality. After query 1 the key was absent from the export
+but still mapped to `aba`. After query 2 it was present again and its actual
+main move was `aba`. The linked DOT files retain the full Büchi labels.
+
 ### Compare the diagrams
 
 Each session creates a new `results/cges-*` directory. For the two successful
