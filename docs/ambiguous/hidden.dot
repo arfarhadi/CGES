@@ -1,0 +1,14 @@
+digraph G {
+graph[bgcolor=white,pad=.25,nodesep=.32,ranksep=.5,labelloc=t,fontname="DejaVu Sans",fontsize=15,label="Same successor after either deviation"]
+node[shape=box,style="filled,rounded",fontname="DejaVu Sans",fillcolor="#e8eff8",color="#456483",fontcolor="#153857",penwidth=1.5]
+edge[fontname="DejaVu Sans",fontsize=11,color="#486681",fontcolor="#153857"]
+s0[label="s0   ·   A1, A2"]
+s1[label="s1\n(0,0,1,1)",fillcolor="#d6f5e6",color="#168266"]
+s2[label="s2   ·   A3, A4",fillcolor="#fff0d6",color="#ca6a0a"]
+s0->s1[label=" (a,a)"]
+s0->s2[label=" (b,a)   ·   A1",color="#be6115"]
+s0->s2[label=" (a,b)   ·   A2",color="#be6115"]
+s0->s2[label=" (b,b)",style=dashed]
+s4[label="s4\n(0,1,1,0)"];s5[label="s5\n(0,1,0,1)"];s6[label="s6\n(1,0,0,1)"];s7[label="s7\n(1,0,1,0)"]
+s2->s4[label=" (a,a)"];s2->s5[label=" (a,b)"];s2->s6[label=" (b,a)"];s2->s7[label=" (b,b)"]
+}

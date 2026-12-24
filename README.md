@@ -12,7 +12,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [EVE comparison](#eve-and-cges-on-multipunish) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Rational synthesis
 
@@ -465,6 +465,110 @@ we corrected a vertex lookup in `find_prefix` to use vertex names consistently.
 The diagrams redraw EVE's `E_sigma` and the original CGES automata with
 shortened state labels. Repeated game states on the right can represent
 different automaton states.
+
+</details>
+
+## Ambiguous Deviation
+
+Can A3 tell who deviated if two different moves lead to the same state?
+In this four-player example, the answer determines whether a pure Nash
+equilibrium exists. Both tools checked existence with no payoff restriction
+and a global objective equivalent to `true`.
+
+| What the next state reveals | CGES | EVE default (`n`) | EVE memoryless (`n`) |
+| --- | --- | --- | --- |
+| Either unilateral deviation leads to `s2` | No | Yes, `(0,0,1,1)` | No, 0 of 16 profiles |
+| A1 leads to `s2`, A2 to `s3` | Yes, `(0,0,1,1)` | Yes, `(0,0,1,1)` | Yes, 4 of 64 profiles |
+
+Payoffs follow the order A1, A2, A3, A4. Each player wants to reach
+one of the states in its LTL goal.
+
+| Player | Goal |
+| --- | --- |
+| A1 | `F (s6 ∨ s7)` |
+| A2 | `F (s4 ∨ s5)` |
+| A3 | `F (s1 ∨ s4 ∨ s7)` |
+| A4 | `F (s1 ∨ s5 ∨ s6)` |
+
+The diagrams label moves by the two active players, A1 and A2 at `s0`,
+then A3 and A4 at `s2` or `s3`. All other players must play `a`.
+States with payoffs loop forever. Orange arrows show unilateral deviations
+from `(a,a)`. The dashed arrow shows both players switching to `b`.
+
+### Hidden identity
+
+![A1 and A2 can each move the game from s0 to s2. A3's action determines which of them wins.](docs/ambiguous/hidden.svg)
+
+**CGES uses state histories.** Both deviations produce the history
+`s0 → s2`, so A3 must choose the same response to both. Playing `a`
+takes the game to `s4` or `s5`, making A2's deviation profitable.
+Playing `b` takes it to `s6` or `s7`, making A1's deviation profitable.
+Remembering the entire state history cannot resolve this ambiguity.
+
+**EVE's default strategies can remember joint moves.** A3 can play `a`
+after observing `(b,a,a,a)` and `b` after observing `(a,b,a,a)`.
+Either way, the deviator still gets zero regardless of A4's choice.
+On the prescribed path, play stays at `s1` after the first step, so
+A3 and A4 already get one. This gives a Nash equilibrium under EVE's
+default semantics.
+
+**Could another equilibrium go through `s2`?** A3 wins there if the two
+actions match, and A4 wins if they differ. Whichever player loses can
+switch actions and win. This rules out every pure equilibrium path through
+`s2`. Nash equilibrium still permits this response off the equilibrium path.
+
+### Revealed identity
+
+![Only A2's unilateral deviation changes destination, reaching s3. Both decision states share the same four outcomes.](docs/ambiguous/revealed.svg)
+
+We redirect only `(a,b,a,a)` at `s0` to a new state `s3` with the same
+moves and outcomes as `s2`. Now A3 can play `a` at `s2` and `b` at `s3`.
+Both tools accept the path to `s1`. A4 can independently choose either
+action at each of the two response states, giving four pure memoryless
+equilibria with the same payoff.
+
+### Why the strategy definitions matter
+
+Gutierrez, Najib, Perelli and Wooldridge distinguish **run-based**
+strategies (state histories) from **computation-based** strategies
+(joint action histories) in [EVE: A Tool for Temporal Equilibrium Analysis](https://doi.org/10.1007/978-3-030-01090-4_35)
+([ATVA 2018 manuscript, pp. 8–9, Table 3](https://github.com/eve-mas/eve-parity/blob/7a245c3b24969729787ed672f4a9b8c872ec823d/atva18.pdf)).
+Their [Artificial Intelligence article](https://doi.org/10.1016/j.artint.2020.103353)
+defines a strategy as a finite-state machine whose memory update takes
+the joint action as input. The proof of Theorem 3 uses that memory to
+record the deviator and select a punishment
+([2020 manuscript, pp. 13 and 24–26](https://github.com/eve-mas/eve-parity/blob/7a245c3b24969729787ed672f4a9b8c872ec823d/aij20.pdf)).
+The two default verdicts are therefore consistent with their respective
+observation models. EVE's memoryless mode agrees with CGES here because
+each decision state has a unique state history. In general, a state-history
+strategy can use more information than a memoryless one.
+
+<details>
+<summary>Models and commands to reproduce the results</summary>
+
+| Variant | CGES input | EVE input | States / transitions |
+| --- | --- | --- | --- |
+| Hidden | [hidden.json](docs/ambiguous/hidden.json) | [hidden.rml](docs/ambiguous/hidden.rml) | 7 / 13 |
+| Revealed | [revealed.json](docs/ambiguous/revealed.json) | [revealed.rml](docs/ambiguous/revealed.rml) | 8 / 17 |
+
+We checked the initial states, labels, all joint moves and destinations,
+and LTL equivalence across the two encodings. In EVE, variable `vi` is
+false for action `a` and true for `b`. CGES checked all 16 payoff assignments
+in each game. EVE reported A3 and A4 as the winning coalition in both
+default runs.
+
+Run from the CGES repository root with `cges` on PATH and EVE's Python
+environment active. Set `EVE_SRC` to the absolute path of `eve-py/src` in
+[EVE 7a245c3](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d).
+
+```bash
+models="$PWD/docs/ambiguous"
+for game in hidden revealed; do
+  cges --game "$models/$game.json" --rg-solver GRAPH_SEARCH
+  (cd "$EVE_SRC" && python main.py n "$models/$game.rml" -v)
+  (cd "$EVE_SRC" && python main.py n "$models/$game.rml" --strategy-class memoryless)
+done
+```
 
 </details>
 

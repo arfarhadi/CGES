@@ -1,0 +1,219 @@
+{
+  "name": "hidden",
+  "type": "explicit",
+  "ap": [
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+  ],
+  "goal": "true",
+  "agents": {
+    "A1": {
+      "actions": [
+        "a",
+        "b"
+      ],
+      "goal": "F (s6 | s7)",
+      "payoff": "?"
+    },
+    "A2": {
+      "actions": [
+        "a",
+        "b"
+      ],
+      "goal": "F (s4 | s5)",
+      "payoff": "?"
+    },
+    "A3": {
+      "actions": [
+        "a",
+        "b"
+      ],
+      "goal": "F (s1 | s4 | s7)",
+      "payoff": "?"
+    },
+    "A4": {
+      "actions": [
+        "a",
+        "b"
+      ],
+      "goal": "F (s1 | s5 | s6)",
+      "payoff": "?"
+    }
+  },
+  "arena": {
+    "initial": "s0",
+    "states": {
+      "s0": {
+        "labels": [
+          "s0"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s1"
+          },
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "b",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "A1": "b",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s2"
+          },
+          {
+            "actions": {
+              "A1": "b",
+              "A2": "b",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s2"
+          }
+        ]
+      },
+      "s1": {
+        "labels": [
+          "s1"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s1"
+          }
+        ]
+      },
+      "s2": {
+        "labels": [
+          "s2"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s4"
+          },
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "b"
+            },
+            "to": "s5"
+          },
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "b",
+              "A4": "a"
+            },
+            "to": "s6"
+          },
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "b",
+              "A4": "b"
+            },
+            "to": "s7"
+          }
+        ]
+      },
+      "s4": {
+        "labels": [
+          "s4"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s4"
+          }
+        ]
+      },
+      "s5": {
+        "labels": [
+          "s5"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s5"
+          }
+        ]
+      },
+      "s6": {
+        "labels": [
+          "s6"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s6"
+          }
+        ]
+      },
+      "s7": {
+        "labels": [
+          "s7"
+        ],
+        "transitions": [
+          {
+            "actions": {
+              "A1": "a",
+              "A2": "a",
+              "A3": "a",
+              "A4": "a"
+            },
+            "to": "s7"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+module A1 controls v1
+init
+:: true ~> v1':= false;
+update
+:: true ~> v1':= false;
+:: (s0) ~> v1':= true;
+goal
+:: (F (s6 or s7));
+
+module A2 controls v2
+init
+:: true ~> v2':= false;
+update
+:: true ~> v2':= false;
+:: (s0) ~> v2':= true;
+goal
+:: (F (s4 or s5));
+
+module A3 controls v3
+init
+:: true ~> v3':= false;
+update
+:: true ~> v3':= false;
+:: (s2) ~> v3':= true;
+goal
+:: (F (s1 or s4 or s7));
+
+module A4 controls v4
+init
+:: true ~> v4':= false;
+update
+:: true ~> v4':= false;
+:: (s2) ~> v4':= true;
+goal
+:: (F (s1 or s5 or s6));
+
+module environment controls s0,s1,s2,s4,s5,s6,s7
+init
+:: true ~> s0':=true,s1':=false,s2':=false,s4':=false,s5':=false,s6':=false,s7':=false;
+update
+:: s0 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=true,s2':=false,s4':=false,s5':=false,s6':=false,s7':=false;
+:: s0 and !v1 and v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=true,s4':=false,s5':=false,s6':=false,s7':=false;
+:: s0 and v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=true,s4':=false,s5':=false,s6':=false,s7':=false;
+:: s0 and v1 and v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=true,s4':=false,s5':=false,s6':=false,s7':=false;
+:: s1 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=true,s2':=false,s4':=false,s5':=false,s6':=false,s7':=false;
+:: s2 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=true,s5':=false,s6':=false,s7':=false;
+:: s2 and !v1 and !v2 and !v3 and v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=true,s6':=false,s7':=false;
+:: s2 and !v1 and !v2 and v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=false,s6':=true,s7':=false;
+:: s2 and !v1 and !v2 and v3 and v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=false,s6':=false,s7':=true;
+:: s4 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=true,s5':=false,s6':=false,s7':=false;
+:: s5 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=true,s6':=false,s7':=false;
+:: s6 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=false,s6':=true,s7':=false;
+:: s7 and !v1 and !v2 and !v3 and !v4 ~> s0':=false,s1':=false,s2':=false,s4':=false,s5':=false,s6':=false,s7':=true;
+property
+:: (s0 or !s0);

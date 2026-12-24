@@ -1,0 +1,15 @@
+digraph G {
+graph[bgcolor=white,pad=.25,nodesep=.32,ranksep=.5,labelloc=t,fontname="DejaVu Sans",fontsize=15,label="Distinct successors after unilateral deviations"]
+node[shape=box,style="filled,rounded",fontname="DejaVu Sans",fillcolor="#e8eff8",color="#456483",fontcolor="#153857",penwidth=1.5]
+edge[fontname="DejaVu Sans",fontsize=11,color="#486681",fontcolor="#153857"]
+s0[label="s0   ·   A1, A2"]
+s1[label="s1\n(0,0,1,1)",fillcolor="#d6f5e6",color="#168266"]
+s2[label="s2   ·   A3, A4",fillcolor="#fff0d6",color="#ca6a0a"]
+s0->s1[label=" (a,a)"]
+s0->s2[label=" (b,b)  ",style=dashed]
+s0->s2[label=" (b,a)   ·   A1",color="#be6115"]
+s3[label="s3   ·   A3, A4",fillcolor="#fff0d6",color="#ca6a0a"]
+s0->s3[label=" (a,b)   ·   A2",color="#be6115"]
+end[label="(a,a)   →   s4    (0,1,1,0)\n(a,b)   →   s5    (0,1,0,1)\n(b,a)   →   s6    (1,0,0,1)\n(b,b)   →   s7    (1,0,1,0)",fontname="DejaVu Sans Mono",margin=.18]
+s2->end[label=" (A3,A4)"];s3->end[label=" (A3,A4)"]
+}
