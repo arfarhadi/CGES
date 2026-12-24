@@ -12,7 +12,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [EVE comparison](#eve-and-cges-on-multipunish) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Rational synthesis
 
@@ -407,6 +407,64 @@ this run). Select `(b, b, a)` there. CGES reports
 ```text
 No equilibrium for this payoff under the restriction
 ```
+
+</details>
+
+### EVE and CGES on Multipunish
+
+For both payoffs, the two tools found the same sequence of game states
+on the equilibrium path. The difference becomes visible after a deviation.
+On the left, [EVE](https://github.com/eve-mas/eve-parity/tree/7a245c3b24969729787ed672f4a9b8c872ec823d/eve-py/src)
+checks punishment regions and returns a witness graph from which it
+extracts a lasso (a finite prefix followed by a repeating cycle). On the
+right, the original CGES port automaton also prescribes the moves to play
+after a deviation.
+
+Read joint moves in `(A1, A2, A3)` order. Green shows equilibrium behavior.
+Dashed orange arrows mark deviations and solid orange arrows show the
+prescribed responses. A gray branch lies outside the selected EVE lasso.
+
+#### Payoff (0, 1, 1) — two ways to reach s3
+
+![EVE offers two moves from s0 to s3. CGES selects one and shows how to respond to A1's deviation at s3.](docs/multipunish/eve/011.svg)
+
+Both paths visit `s0 → s3 → s5` and stay at `s5`, satisfying A2 and A3.
+The [EVE witness](docs/multipunish/eve/011.dot) admits both `(a,b,a)` and
+`(a,a,b)` on the first step. The [CGES automaton](docs/multipunish/original.dot)
+selects `(a,b,a)`. At `s3` it prescribes `(b,b,a)`. If A1 switches to `a`,
+the game reaches `s6`. The response `(a,a,a)` leads to `s7` and keeps the
+play there. A1 still cannot satisfy `F G s1`.
+
+#### Payoff (1, 0, 0) — two possible deviators
+
+![The EVE lasso stays at s1. CGES shows the joint response at s3 and a further response at s6.](docs/multipunish/eve/100.svg)
+
+Both paths use `(a,a,a)` to reach `s1` and stay there. Only A1 wins.
+The gray branch to `s3` in the [EVE witness](docs/multipunish/eve/100.dot)
+has no continuation in that graph. In the [CGES automaton](docs/multipunish/original-100.dot),
+either A2 or A3 could have caused this transition. At `GS_0`, the same
+response `(a,a,a)` leads to `s4` and keeps both agents from winning.
+If A2 deviates again with `(a,b,a)`, play reaches `GS_4` at `s6`.
+The prescribed `(a,a,b)` takes play to `s8`, preventing A2 from reaching
+`s7`. This is the response explored in the punishment query above.
+
+<details>
+<summary>Model translation and witness extraction</summary>
+
+The EVE runs used the default perfect-recall E-Nash mode and the same
+individual objectives. The global properties [`F G s5`](docs/multipunish/eve/011.rml)
+and [`F G s1`](docs/multipunish/eve/100.rml) select the two outcomes.
+All 15 original transitions were checked. EVE required a successor for
+every combination of enabled actions, so the translation sends missing
+combinations to an absorbing state where all three agents lose. Neither
+lasso uses this state. The comparison concerns these witnesses and does
+not establish full equivalence of the two game models.
+
+Unmodified EVE returned YES in both runs. To extract the lassos locally,
+we corrected a vertex lookup in `find_prefix` to use vertex names consistently.
+The diagrams redraw EVE's `E_sigma` and the original CGES automata with
+shortened state labels. Repeated game states on the right can represent
+different automaton states.
 
 </details>
 
