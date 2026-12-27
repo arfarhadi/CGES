@@ -12,7 +12,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Rational synthesis
 
@@ -72,6 +72,37 @@ the run graph. A punishment question restricts a proposal in the parity game.
 A successful answer can retain the state with the requested move or avoid
 it entirely. A failed search rules out the requested restriction for this
 payoff. The worked example explains each outcome using the game graph.
+
+## Formal proofs in Lean 4
+
+Each algorithm has a `total_correctness` theorem. The [formalization guide](formalization/README.md) lists the assumptions and supporting proofs.
+
+| Algorithm | What Lean checks |
+| --- | --- |
+| [1. Rational synthesis](formalization/Algorithm1.lean) | For a fixed Boolean payoff and global LTL requirement, the search succeeds exactly when a Nash equilibrium satisfies both. Each accepting lasso yields a finite-memory strategy profile. The proof bounds graph exploration. |
+| [2. Port automata](formalization/Algorithm2.lean) | Construction terminates on finite inputs. The automaton preserves the equilibrium outcome and represents every unilateral deviation by a losing agent, including the prescribed punishment response. |
+| [3. Contrastive questions](formalization/Algorithm3.lean) | A successful query preserves the payoff and global requirement. Bounded search succeeds exactly when the restricted run graph admits an accepting play with winning punishments for every deviation entry. Independent queries start from the original solution. Cumulative queries retain successful restrictions, even if a state disappears and later returns. Failed queries leave the session unchanged. |
+
+**What happens when the diagram hides memory?** [Compact.lean](formalization/Compact.lean) gives the conditions for preserving labelled paths when merging states. [CompactTests.lean](formalization/CompactTests.lean) shows how merging can introduce an extra path. [Choices.lean](formalization/Choices.lean) proves that choosing among certified punishment entries consistently with public observations preserves Nash equilibrium, provided the agents then follow the certified punishment strategy.
+
+**Scope.** The proofs concern the mathematical algorithms on finite games. They assume correct LTL translations and a parity solution accepted by the [certificate checker](formalization/Certificate.lean). Termination covers bounded searches and finite query sequences with a terminating solver. The proofs do not verify the Java implementation or external tools.
+
+### Check the proofs locally
+
+Install [elan](https://github.com/leanprover/elan) and run these commands from the repository root in a POSIX shell. The [toolchain file](formalization/lean-toolchain) selects Lean 4.19.0.
+
+```sh
+set -e
+cd formalization
+lean --version
+lake build
+lake env lean Check.lean
+for test in *Tests.lean; do
+  lake env lean "$test"
+done
+```
+
+Lake builds the proof modules. [Check.lean](formalization/Check.lean) prints the axioms used by the selected declarations. Each of the three main theorems should list only `propext`, `Classical.choice` and `Quot.sound`. A dependency on `sorryAx` would indicate an unfinished proof. The final loop runs the examples, including [independent and cumulative query tests](formalization/Algorithm3Tests.lean).
 
 ## Multipunish worked example
 
