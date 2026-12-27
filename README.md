@@ -1,6 +1,7 @@
 # CGES — Concurrent Game Equilibrium Synthesizer
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+[![Lean proofs](https://github.com/arfarhadi/CGES/actions/workflows/lean.yml/badge.svg?branch=master&event=push)](https://github.com/arfarhadi/CGES/actions/workflows/lean.yml)
 
 CGES synthesizes Nash equilibria for concurrent games with Linear Temporal
 Logic (LTL) objectives. It represents the strategies as port automata and

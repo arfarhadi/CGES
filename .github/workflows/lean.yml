@@ -1,0 +1,45 @@
+name: Lean proofs
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean from lean-toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Build proofs and check axioms
+        run: |
+          lake build
+          lake env lean Check.lean | tee "$RUNNER_TEMP/axioms.log"
+          for i in 1 2 3; do
+            grep -Fx "'CGES.Algorithm$i.total_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/axioms.log"
+          done
+          if grep -F 'sorryAx' "$RUNNER_TEMP/axioms.log"; then
+            exit 1
+          fi
+      - name: Run Lean tests
+        run: |
+          for test in *Tests.lean; do
+            echo "Checking $test"
+            lake env lean "$test"
+          done
