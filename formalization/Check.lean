@@ -1,3 +1,4 @@
+import Algorithm1
 import Reachable
 import Completeness
 import Profile
@@ -197,3 +198,7 @@ import Synthesis
 #print axioms CGES.Numbering.faithful
 #print axioms CGES.Numbering.routing
 #print axioms CGES.Numbering.eve
+#print axioms CGES.Algorithm1.stops
+#print axioms CGES.Algorithm1.before_exact
+#print axioms CGES.Algorithm1.finitePG
+#print axioms CGES.Algorithm1.total_correctness

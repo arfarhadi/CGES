@@ -337,3 +337,26 @@ Faithful, Routing and FullEve for these rows, independently of the
 candidate winner and strategy fields. Checking those fields still
 requires Verify.check. The specification uses classical decisions for
 predicates. It does not certify the Java traversal order or file I/O.
+
+## Unified rational synthesis theorem
+
+`CGES.Algorithm1.total_correctness` in Algorithm1.lean concerns a fixed
+Boolean payoff and global LTL requirement. For the finite model it builds
+the reachable parity numbering, the safe-transition index and the run
+graph cover. Success is equivalent to existence of a Nash equilibrium
+among arbitrary history-dependent profiles. Each returned lasso induces
+a finite-memory profile with that unique outcome. Failure rules out
+every such equilibrium.
+
+For nominal histories, deviation play and run-graph searches, a cover
+of length n suffices for each exploration from one root. The final
+frontier has no unseen successor. All remaining candidate scans use
+finite lists. This bound is per exploration, not a time bound for the
+entire algorithm.
+
+The theorem assumes correct DPA/NBA recognition, matching LTL semantics,
+a basis containing the goals, legal defaults and an accepted parity
+certificate. It does not assert termination of external translators or
+solvers. Finite enumerations and predicate decisions use classical Lean
+definitions. This is a mathematical termination result for the reduction,
+not executable verification of the full toolchain.
