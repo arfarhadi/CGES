@@ -325,3 +325,15 @@ assume a winning strategy. The reverse implication also uses the routing,
 entry coverage, fallback and finite monitor hypotheses of Profile.lean.
 No claim of verification of external OWL translation or Java data import
 is made. The assumptions are for unrestricted synthesis, not forced queries.
+
+## Reachable parity game
+
+Reachable.lean takes a finite cover of the product and starts at every
+legal observable deviation after a nominal history (SafeTS.Before).
+Bounded exploration and duplicate removal give a bijection between
+reachable vertices and consecutive zero-based indices. The successor
+rows contain exactly the product edges. The proofs derive Complete,
+Faithful, Routing and FullEve for these rows, independently of the
+candidate winner and strategy fields. Checking those fields still
+requires Verify.check. The specification uses classical decisions for
+predicates. It does not certify the Java traversal order or file I/O.

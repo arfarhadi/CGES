@@ -1,3 +1,4 @@
+import Reachable
 import Completeness
 import Profile
 import Lasso
@@ -183,3 +184,16 @@ import Synthesis
 #print axioms CGES.Completeness.failure_excludes_ne
 #print axioms CGES.Completeness.synthesis_iff
 #print axioms CGES.Completeness.finite_memory
+#print axioms CGES.Numbering.arc
+#print axioms CGES.Numbering.member
+#print axioms CGES.Numbering.distinct
+#print axioms CGES.Numbering.exact_vertices
+#print axioms CGES.Numbering.injective
+#print axioms CGES.Numbering.numbered
+#print axioms CGES.Numbering.listed
+#print axioms CGES.Numbering.edges
+#print axioms CGES.Numbering.coverage
+#print axioms CGES.Numbering.entries
+#print axioms CGES.Numbering.faithful
+#print axioms CGES.Numbering.routing
+#print axioms CGES.Numbering.eve
