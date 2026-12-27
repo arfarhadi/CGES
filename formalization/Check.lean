@@ -1,3 +1,6 @@
+import Choices
+import Compact
+import Algorithm2
 import Algorithm1
 import Reachable
 import Completeness
@@ -202,3 +205,39 @@ import Synthesis
 #print axioms CGES.Algorithm1.before_exact
 #print axioms CGES.Algorithm1.finitePG
 #print axioms CGES.Algorithm1.total_correctness
+#print axioms CGES.Algorithm2.deterministic
+#print axioms CGES.Algorithm2.deviation
+#print axioms CGES.Algorithm2.ports_exact
+#print axioms CGES.Algorithm2.advance
+#print axioms CGES.Algorithm2.trace_of
+#print axioms CGES.Algorithm2.follows
+#print axioms CGES.Algorithm2.punish
+#print axioms CGES.Algorithm2.finiteStates
+#print axioms CGES.Algorithm2.total_correctness
+#print axioms CGES.Algorithm2.recover
+#print axioms CGES.Algorithm2.preserves
+#print axioms CGES.Algorithm2.bypass
+#print axioms CGES.Algorithm2.enter
+#print axioms CGES.Algorithm2.finite_build
+#print axioms CGES.Compact.live_iff
+#print axioms CGES.Compact.nd_iff
+#print axioms CGES.Compact.criterion
+#print axioms CGES.Compact.project
+#print axioms CGES.Compact.exact_iff
+#print axioms CGES.Compact.guarded_iff
+#print axioms CGES.Compact.infinite
+#print axioms CGES.Compact.pg_unique
+#print axioms CGES.Compact.main_iff
+#print axioms CGES.Compact.only_deviations
+#print axioms CGES.Choices.transfer
+#print axioms CGES.Choices.residual
+#print axioms CGES.Choices.suffix_win
+#print axioms CGES.FM.Resolve.legal_all
+#print axioms CGES.FM.Resolve.on_plan
+#print axioms CGES.FM.Resolve.plan_memory
+#print axioms CGES.FM.Resolve.follows
+#print axioms CGES.FM.Resolve.punish_step
+#print axioms CGES.FM.Resolve.track
+#print axioms CGES.FM.Resolve.switch
+#print axioms CGES.FM.Resolve.all_choices_nash
+#print axioms CGES.FM.Resolve.realize

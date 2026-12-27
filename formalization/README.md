@@ -360,3 +360,53 @@ certificate. It does not assert termination of external translators or
 solvers. Finite enumerations and predicate decisions use classical Lean
 definitions. This is a mathematical termination result for the reduction,
 not executable verification of the full toolchain.
+
+## Port automata
+
+Algorithm2.lean takes a finite public-state controller as supplied by
+Algorithm1.total_correctness. The build function enumerates reachable
+rows and joint-action labels. finite_build proves exact membership and
+bounded exploration. total_correctness identifies the unique prescribed
+path and covers every unilateral strategy of a losing agent. recover
+and preserves use a total extension on histories outside the graph.
+enter and bypass relate the concrete FM.controller to parity entries
+and replies. Detection uses the next public state. Invisible deviations
+use the prescribed label. The proof retains the controller memory and
+suspect mask. display hides memory for presentation only. Determinism
+is proved before projection. The construction uses classical finite
+enumerations and does not verify the Java renderer.
+
+## RG/PG projection
+
+Compact.lean maps each lasso position through an RG labelling and keeps
+each punishment vertex. Only reachable sources contribute edges.
+For visible words recording joint moves and destination IDs, exact_iff
+characterizes equality of finite continuations from every reachable
+representative. By criterion this requires uniform enabled labels and
+no conflicting visible destinations. main_iff separately characterizes
+when the prescribed move is recoverable. infinite lifts infinite runs
+under stability. Without stability, guarded_iff gives exact semantics
+by replaying memory from the chosen initial representative.
+only_deviations assumes a fixed observation per PG vertex and a unique
+visible successor on each planned RG move.
+
+CompactTests.lean gives a finite Nash controller with alternating hidden
+memory. The two deviation targets are both reachable but only one is
+possible immediately. This example tests the abstract controller
+interface and does not claim that a particular solver emits it.
+
+## Resolving nondeterministic punishment entries
+
+Choices.lean models the union in SuspectParityGame.deviationStates
+and the universal Odd-winning test in DeviationSolver.hasNoLosingDeviation.
+FormulaHistoryGame compares the state and the residual goals. DotWriter
+uses the history and planned move when drawing HS to GS edges.
+Resolve.realize implements any observation-consistent selection from
+nonempty rows given injective numbering. Resolve.all_choices_nash proves
+Nash for every such context selector on a safe plan with matching payoff.
+The residual theorem transfers denial of a persistent loser's goal
+between prefixes sharing the same full history node. Once in PG, Eve
+follows the certified positional strategy. This argument permits different
+entry memories and does not imply equality of projected trace languages.
+It does not cover changing punishment strategies mid-play or selecting
+by an unobservable action. Java correspondence is by source inspection.
