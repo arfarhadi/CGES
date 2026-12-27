@@ -410,3 +410,28 @@ follows the certified positional strategy. This argument permits different
 entry memories and does not imply equality of projected trace languages.
 It does not cover changing punishment strategies mid-play or selecting
 by an unobservable action. Java correspondence is by source inspection.
+
+## Contrastive queries
+
+Algorithm3.total_correctness takes a validated alternative, stable RG
+and PG keys and a checked solution of the filtered parity game. Only
+Eve proposals are filtered. The proof derives preservation of Adam
+replies and parity edge fidelity. Safe transitions are extracted using
+the new winners. The NBA product filters by the full RG key. The output
+controller uses a permitted move on every visit to a restricted RG key.
+Each restricted Eve vertex has the prescribed proposal in the checked
+table, even if it is absent from the returned port automaton.
+
+Feasible means a legal play with all deviation entries winning in the
+restricted game and an accepting NBA run obeying the RG guards. Search
+succeeds iff such a play exists. Failure is relative to that search
+space. No requirement forces a queried state to remain reachable.
+The theorem assumes exact transition and entry indexes, finite covers,
+the automata language contracts, a legal fallback and a valid parity
+certificate. It does not bound external solver time.
+
+Independent trials use only the new request. Cumulative trials commit
+on success and roll back on failure. retained and reappears use stable
+internal keys. session recurses on a finite list of validated queries,
+assuming a total per-trial solver. Algorithm3Tests.lean uses a small
+synthetic safe graph to test bypass, combined failure and rollback.

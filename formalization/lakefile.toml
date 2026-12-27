@@ -1,5 +1,5 @@
 name = "cges"
-defaultTargets = ["Synthesis", "History", "FiniteHG", "SuspectGame", "Parity", "Positional", "Certificate", "SafeTransitions", "RunGraph", "Lasso", "Profile", "Completeness", "Choices", "Compact", "Algorithm2", "Algorithm1", "Reachable", "oinkcheck"]
+defaultTargets = ["Synthesis", "History", "FiniteHG", "SuspectGame", "Parity", "Positional", "Certificate", "SafeTransitions", "RunGraph", "Lasso", "Profile", "Completeness", "Algorithm3", "Choices", "Compact", "Algorithm2", "Algorithm1", "Reachable", "oinkcheck"]
 
 [[lean_lib]]
 name = "Synthesis"
@@ -55,3 +55,6 @@ name = "Compact"
 
 [[lean_lib]]
 name = "Choices"
+
+[[lean_lib]]
+name = "Algorithm3"

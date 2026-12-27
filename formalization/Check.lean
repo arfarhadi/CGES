@@ -1,3 +1,4 @@
+import Algorithm3
 import Choices
 import Compact
 import Algorithm2
@@ -241,3 +242,15 @@ import Synthesis
 #print axioms CGES.FM.Resolve.switch
 #print axioms CGES.FM.Resolve.all_choices_nash
 #print axioms CGES.FM.Resolve.realize
+#print axioms CGES.Algorithm3.independent
+#print axioms CGES.Algorithm3.retained
+#print axioms CGES.Algorithm3.permits_iff
+#print axioms CGES.Algorithm3.picked
+#print axioms CGES.Algorithm3.faithful
+#print axioms CGES.Algorithm3.routing
+#print axioms CGES.Algorithm3.complete
+#print axioms CGES.Algorithm3.termination
+#print axioms CGES.Algorithm3.sound
+#print axioms CGES.Algorithm3.total_correctness
+#print axioms CGES.Algorithm3.reappears
+#print axioms CGES.Algorithm3.session_valid
