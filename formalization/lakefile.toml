@@ -1,0 +1,42 @@
+name = "cges"
+defaultTargets = ["Synthesis", "History", "FiniteHG", "SuspectGame", "Parity", "Positional", "Certificate", "SafeTransitions", "RunGraph", "Lasso", "Profile", "Completeness", "oinkcheck"]
+
+[[lean_lib]]
+name = "Synthesis"
+
+[[lean_lib]]
+name = "History"
+
+[[lean_lib]]
+name = "FiniteHG"
+
+[[lean_lib]]
+name = "SuspectGame"
+
+[[lean_lib]]
+name = "Parity"
+
+[[lean_lib]]
+name = "Positional"
+
+[[lean_lib]]
+name = "Certificate"
+
+[[lean_exe]]
+name = "oinkcheck"
+root = "Main"
+
+[[lean_lib]]
+name = "SafeTransitions"
+
+[[lean_lib]]
+name = "RunGraph"
+
+[[lean_lib]]
+name = "Lasso"
+
+[[lean_lib]]
+name = "Profile"
+
+[[lean_lib]]
+name = "Completeness"
