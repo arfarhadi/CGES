@@ -1,0 +1,28 @@
+name: CGES notebook smoke test
+on:
+  push:
+    branches: [master]
+    paths: ['demo/CGES.ipynb', '.github/workflows/demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/demo-venv
+          /tmp/demo-venv/bin/pip install -q ipython
+          /tmp/demo-venv/bin/python - <<'PY'
+          import json
+          setup, demo = [''.join(c['source']) for c in json.load(open('demo/CGES.ipynb'))['cells'] if c['cell_type']=='code']
+          exec(setup)
+          exec(demo)
+          assert len(graphs) >= 2
+          for game in ['multipunish','forte-fig1']:
+              exec(demo.replace('model = "query"', f'model = "{game}"').replace('mode = "independent"', 'mode = "cumulative"'))
+          PY
