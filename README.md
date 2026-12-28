@@ -2,6 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 [![Lean proofs](https://github.com/arfarhadi/CGES/actions/workflows/lean.yml/badge.svg?branch=master&event=push)](https://github.com/arfarhadi/CGES/actions/workflows/lean.yml)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arfarhadi/CGES/blob/master/demo/CGES.ipynb)
 
 CGES synthesizes Nash equilibria for concurrent games with Linear Temporal
 Logic (LTL) objectives. It represents the strategies as port automata and
@@ -14,6 +15,16 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
 [Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+
+## Run CGES in your browser
+
+[Open the interactive demo in Google Colab](https://colab.research.google.com/github/arfarhadi/CGES/blob/master/demo/CGES.ipynb) · [View the notebook source](demo/CGES.ipynb)
+
+1. Sign in to Google, use a CPU runtime and select **Runtime → Run all**. The first cell builds CGES and Oink in a temporary Linux environment. Allow several minutes. Nothing needs to be installed on your computer.
+2. Compare the original port automaton with the result of trying the first alternative at `HS_0`. Bold edges show the prescribed moves.
+3. In the second cell, choose **query**, **multipunish** or **forte-fig1** and run that cell again. Clear **commands** to see the original graph, or enter a state ID to list its moves. For example, try `GS_0 1` if that state and option are available.
+
+Each run starts a fresh session. To keep restrictions across queries, choose **cumulative** and enter all commands in order in the same cell. See [interactive queries](#interactive-queries) for examples.
 
 ## Rational synthesis
 
