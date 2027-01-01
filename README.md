@@ -808,8 +808,6 @@ The loop `HS_3 → HS_4 → HS_3` alternates fees and market directions at gap l
 
 [Original DOT for (0, 1, 1)](docs/amm-v6/011.dot)
 
-This particular threat illustrates the difference between Nash and subgame-perfect equilibrium. Once punishment begins, staying calm forever violates Mkt's own goal. Mkt could achieve it by alternating up and down, so the prescribed continuation is not a Nash equilibrium in that subgame.
-
 #### (1, 1, 1) — Allowing repeated arbitrage
 
 The cycle `HS_1 → HS_2 → HS_3 → HS_1` visits gap levels 0, 1 and 2. Arb waits twice and succeeds at level 2 under a high fee. LP returns to a low fee at level 0, and both market directions recur. All three agents win, so none can improve its Boolean payoff by deviating.
@@ -826,10 +824,27 @@ cges --game data/models/amm-lvr-arb-gap-game-modular.json --query amm-results
 
 Use `next` to advance to another payoff. Enter a state ID and choose the number shown for the desired move. These independent trials came from separate runs. Check the payoff, state label and available moves in your session because CGES can return different witnesses and renumber states.
 
-| Question | Observed result |
+The purple outline marks the queried state and the purple arrow marks its prescribed move. Read each move in the order **LP, Mkt, Arb**. Click a diagram to enlarge it.
+
+#### Equilibrium query — Can LP start with an option hedge?
+
+**Yes, at payoff (1, 1, 1).** At `HS_0`, LP switches from `low_delta` to `low_option` while Mkt and Arb keep `up` and `wait`. The premium occurs in the finite prefix, so it does not violate LP's eventual condition.
+
+| Before · [DOT](docs/amm-v6/equilibrium-before.dot) | After · [DOT](docs/amm-v6/equilibrium-after.dot) |
 | --- | --- |
-| Can LP start with an option hedge at (1, 1, 1)? | Yes. At `HS_0`, changing `(low_delta, up, wait)` to `(low_option, up, wait)` preserves the payoff. A premium in the finite prefix is compatible with the eventual LP condition. [Before](docs/amm-v6/equilibrium-before.dot) · [After](docs/amm-v6/equilibrium-after.dot) |
-| Can the market move up during punishment at (0, 1, 1)? | Yes. At `GS_1` labelled `high_delta,down_g2,snipe`, the proposal changed from `(high_delta, calm, snipe)` to `(high_delta, up, wait)`. The resulting diagram shows the requested move at `GS_2`. This single change does not establish subgame perfection. [Before](docs/amm-v6/punishment-before.dot) · [After](docs/amm-v6/punishment-after.dot) |
+| [![Original port automaton with low_delta at HS_0](docs/amm-v6/equilibrium-before.svg)](docs/amm-v6/equilibrium-before.svg) | [![Recomputed port automaton with low_option at HS_0](docs/amm-v6/equilibrium-after.svg)](docs/amm-v6/equilibrium-after.svg) |
+
+#### Punishment query — Can the market move up during punishment?
+
+**Yes, at payoff (0, 1, 1).** Follow the state labelled `high_delta, down_g2, snipe`. Its display ID changes from `GS_1` to `GS_2` when CGES recomputes the strategy. The new proposal changes both the market action and the arbitrageur's prescribed action.
+
+**Before** · `GS_1` prescribes `(high_delta, calm, snipe)` · [DOT](docs/amm-v6/punishment-before.dot)
+
+[![Original punishment automaton with the calm proposal at GS_1](docs/amm-v6/punishment-before.svg)](docs/amm-v6/punishment-before.svg)
+
+**After** · `GS_2` prescribes `(high_delta, up, wait)` · [DOT](docs/amm-v6/punishment-after.dot)
+
+[![Recomputed punishment automaton with the up proposal at GS_2](docs/amm-v6/punishment-after.svg)](docs/amm-v6/punishment-after.svg)
 
 A successful [contrastive query](#contrastive-questions) can also avoid the queried state entirely. Inspect the returned automaton before concluding that a policy actually occurs.
 
