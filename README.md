@@ -1040,6 +1040,46 @@ Two cumulative **equilibrium** queries at payoff **(1, 1, 1)** bring back the or
 
 **Verification.** A local search driver used CGES's cumulative solver with the payoff fixed to (1, 1, 1). It tried moves only at equilibrium nodes, checked that the original game state was absent after Q1, then compared the original and final [RunState](src/main/java/com/cges/graph/RunGraph.java) by Java equality, including both the history and NBA state. It also checked the prescribed move against Q1. For an interactive run, use `--cumulative` and issue Q1 and Q2 in the same session. The solver may choose another initial equilibrium, so check the state labels before using these IDs.
 
+#### An equilibrium query brings back a punishment state
+
+At payoff **(0, 1, 1)**, a punishment query removed the state `low_option, calm_g0, wait` from the entire port automaton. A cumulative equilibrium query then changed the opening move. This made the same internal punishment state reachable again, with the move requested in Q1.
+
+| Stage | Equilibrium opening at `HS_0` | Punishment target | Prescribed response there |
+| --- | --- | --- | --- |
+| Initial | `high_delta, down, snipe` | `GS_2` | `low_delta, down, wait` |
+| After Q1 | `high_delta, down, snipe` | Absent | Restriction retained |
+| After Q2 | **`high_delta, calm, snipe`** | `GS_34` | **`high_delta, calm, snipe`** |
+
+Purple marks Q1's target and green marks Q2's target. Each node shows its ID, game state and prescribed move in LP, Mkt, Arb order. A solid arrow follows the prescription. A dashed arrow switches only Arb's action. Click a diagram to enlarge it.
+
+**Initial automaton** · [DOT](docs/amm-v6/mixed-return-0.dot)
+
+[![Initial automaton with the punishment target GS_2 in purple](docs/amm-v6/mixed-return-0.svg)](docs/amm-v6/mixed-return-0.svg)
+
+The path `HS_0 → HS_1 → GS_28 → GS_35 → GS_2` reaches the target. **Q1 (punishment)** requests `(high_delta, calm, snipe)` at `GS_2`, replacing `(low_delta, down, wait)`.
+
+**After Q1** · [DOT](docs/amm-v6/mixed-return-1.dot)
+
+[![Intermediate automaton without the original game state, highlighting the next query at HS_0](docs/amm-v6/mixed-return-1.svg)](docs/amm-v6/mixed-return-1.svg)
+
+The equilibrium path stays the same, but the response to a snipe at `HS_1` changes. It now leads to `GS_23`, which prescribes `(low_delta, down, wait)`. Neither this branch nor any other reaches `low_option, calm_g0, wait`. The restriction remains in the parity game.
+
+**Q2 (equilibrium)** requests `(high_delta, calm, snipe)` at the intermediate `HS_0`. This changes only the market component of the opening, from down to calm. The two requests happen to name the same joint move. Q2 constrains only the initial run-graph state, while Q1 governs the punishment response.
+
+**After Q2** · [DOT](docs/amm-v6/mixed-return-2.dot)
+
+[![Final automaton with two dashed edges from HS_0 via GS_51 to the returning purple GS_34](docs/amm-v6/mixed-return-2.svg)](docs/amm-v6/mixed-return-2.svg)
+
+| From | Action taken | To |
+| --- | --- | --- |
+| `HS_0` | Arb waits instead of sniping | `GS_51` |
+| `GS_51` | Arb waits again while LP chooses a low fee and an option hedge | `GS_34` |
+| `GS_34` | All follow Q1's prescribed `(high_delta, calm, snipe)` | `GS_27` |
+
+**Economic interpretation.** A calmer opening changes which contingency the agents must plan for. After two waits, LP switches from the low-fee option hedge to a high-fee delta hedge. The proposed snipe at gap 0 fails. In all three automata, the equilibrium loop alternates fees and market directions while Arb waits. LP and Mkt meet their goals. No reachable cycle, including deviation edges, contains a successful snipe, so Arb cannot improve its Boolean payoff.
+
+**Verification and reproducibility.** A local CGES search driver fixed the payoff at (0, 1, 1) and tried punishment queries followed by equilibrium queries on the restricted result. To explore different winning strategies, the driver shuffled vertex numbering before each Oink solve using a Java random generator seeded with 20. This preserves edges, owners and priorities. The driver checked absence across both parts of the intermediate automaton, then used [PriorityState equality](src/main/java/com/cges/parity/PriorityState.java) to compare the suspect-game state, DPA memory and priority of `GS_2` and `GS_34`. It also checked the returned move against Q1. The standard `--cumulative` command may select different strategies and IDs. The linked DOT files record this run.
+
 ## Ambiguous Deviation
 
 Can A3 tell who deviated if two different moves lead to the same state?
