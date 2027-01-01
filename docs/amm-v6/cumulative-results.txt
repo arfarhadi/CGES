@@ -1,0 +1,7 @@
+HS_0 Main move: low_delta, up, snipe => low_option, up, wait Port automaton: solution-1-1.dot
+HS_1 Main move: low_delta, down, wait => low_delta, up, wait Port automaton: solution-1-2.dot
+GS_6 Main move: high_delta, calm, snipe => low_delta, up, wait Port automaton: solution-1-3.dot
+GS_11 Main move: high_delta, calm, snipe => low_delta, up, wait No equilibrium for this payoff under the restriction
+HS_2 Main move: high_delta, down, wait => low_delta, up, snipe Port automaton: solution-1-4.dot
+HS_3 Main move: low_delta, down, wait => low_delta, up, snipe Port automaton: solution-1-5.dot
+HS_4 Main move: high_delta, up, snipe => low_delta, up, snipe No equilibrium for this payoff under the restriction

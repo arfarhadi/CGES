@@ -858,6 +858,26 @@ Before the query, the only punishment states on cycles are `GS_7` and `GS_9`, bo
 
 A successful [contrastive query](#contrastive-questions) can also avoid the queried state entirely. Inspect the returned automaton before concluding that a policy actually occurs.
 
+#### Two unsuccessful cumulative AMM queries
+
+Both failures below occurred at **(0, 1, 1)** in one session. Run the command above with `--cumulative`. Each row uses the latest successful automaton. A failed query leaves it unchanged. These results depend on the earlier restrictions. They do not establish that either move fails in isolation.
+
+| Step | State in this run | Requested move (LP, Mkt, Arb) | Result |
+| --- | --- | --- | --- |
+| 1 | `HS_0` (initial) | `low_option, up, wait` | Accepted |
+| 2 | `HS_1` (after step 1's move) | `low_delta, up, wait` | Accepted |
+| 3 | `GS_6` (Arb snipes instead of waiting at `HS_1`) | `low_delta, up, wait` | Accepted |
+| 4 | `GS_11` (Arb snipes again after step 3) | `low_delta, up, wait` | **Rejected — punishment** |
+| 5 | `HS_2` (equilibrium successor of `HS_1`) | `low_delta, up, snipe` | Accepted |
+| 6 | `HS_3` (gap 2 after step 5) | `low_delta, up, snipe` | Accepted |
+| 7 | `HS_4` (gap 1 after step 6) | `low_delta, up, snipe` | **Rejected — equilibrium** |
+
+CGES reported `No equilibrium for this payoff under the restriction` twice. See the [session results](docs/amm-v6/cumulative-results.txt). Follow the edges when reproducing the queries. Two internal states can display the same economic situation.
+
+**Step 4 — Can LP keep the fee low and rely on Arb to wait?** In the [automaton before rejection](docs/amm-v6/before-step-4.dot), step 3's state is now `GS_15`. The dashed path `HS_1 → GS_15 → GS_11` is available to Arb alone. Both punishment states display `low_delta, up_g1, snipe`, with different internal memory. At `GS_11` the existing high fee makes a retry at gap 1 unprofitable in the model. The requested low fee would let Arb keep choosing `snipe` despite the proposed `wait`. A low-fee snipe at gap 1 leaves the next gap at 1, so Arb can repeat the successful trade indefinitely and improve from 0 to 1. The fixed prefix and step 3 prevent CGES from avoiding this response. Economically, a temporary fee concession can be compatible with deterrence, but renewing it after every retry removes the incentive to stop.
+
+**Step 7 — Can the equilibrium itself keep prescribing the same trade?** In the [automaton before rejection](docs/amm-v6/before-step-7.dot), the prescribed trades at `HS_2` and `HS_3` succeed at gaps 2 and 1 respectively. At `HS_4` the current move switches to `high_delta, up, snipe`. Raising the fee breaks the streak because a gap of 1 no longer suffices. Requiring `low_delta, up, snipe` again would reproduce the same gap-1 situation on the forced path. Arb would succeed forever and Mkt would never move down again. Both outcomes contradict the target payoff. Economically, the model tolerates a finite burst of arbitrage, but this recurring low-fee policy sustains the opportunity even when everyone follows the strategy.
+
 ## Ambiguous Deviation
 
 Can A3 tell who deviated if two different moves lead to the same state?
