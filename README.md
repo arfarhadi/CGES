@@ -834,6 +834,10 @@ The purple outline marks the queried state and the purple arrow marks its prescr
 | --- | --- |
 | [![Original port automaton with low_delta at HS_0](docs/amm-v6/equilibrium-before.svg)](docs/amm-v6/equilibrium-before.svg) | [![Recomputed port automaton with low_option at HS_0](docs/amm-v6/equilibrium-after.svg)](docs/amm-v6/equilibrium-after.svg) |
 
+**Why the Nash payoff stays (1, 1, 1).** In the new loop `HS_3 → HS_4 → HS_3`, Arb succeeds at gap 2 under a high fee and waits at gap 1 under a low fee. LP therefore offers low fees infinitely often, never faces low-fee sniping on the loop and pays no further option premium. Mkt alternates up and down. All three agents achieve their LTL goals, so no unilateral change of strategy can improve any agent's Boolean payoff.
+
+**Economic interpretation.** LP can use an option at entry and then switch to delta hedging. The recomputed strategy also changes the trading rhythm. In the original three-step loop, Arb tries twice and succeeds once, on the calm step. In the new two-step loop, Arb tries once and succeeds on the down step. Successful arbitrage thus occurs every two rounds instead of every three. The same Boolean payoff can mask a change in exposure frequency. The model cannot tell whether the initial premium is worth paying in monetary terms.
+
 #### Punishment query — Can the market move up during punishment?
 
 **Yes, at payoff (0, 1, 1).** Follow the state labelled `high_delta, down_g2, snipe`. Its display ID changes from `GS_1` to `GS_2` when CGES recomputes the strategy. The new proposal changes both the market action and the arbitrageur's prescribed action.
@@ -845,6 +849,12 @@ The purple outline marks the queried state and the purple arrow marks its prescr
 **After** · `GS_2` prescribes `(high_delta, up, wait)` · [DOT](docs/amm-v6/punishment-after.dot)
 
 [![Recomputed punishment automaton with the up proposal at GS_2](docs/amm-v6/punishment-after.svg)](docs/amm-v6/punishment-after.svg)
+
+**Why the Nash payoff stays (0, 1, 1).** Both diagrams have the same equilibrium loop `HS_3 → HS_4 → HS_3`. Arb waits, LP alternates high and low fees with delta hedging, and Mkt moves in both directions. LP and Mkt already win. Only Arb could improve, and doing so requires infinitely many successes (`GF E`). We must therefore check both of Arb's actions at every punishment state, even if Arb repeatedly ignores the prescribed move.
+
+Before the query, the only punishment states on cycles are `GS_7` and `GS_9`, both at gap 1 under a high fee. After the query, the corresponding states are `GS_21` and `GS_23`. The new automaton also has a self-loop at `GS_14`, where Arb waits. None of these cycles contains a success. In a finite graph, infinitely many successes would require some successful state to recur on a cycle. Thus no unilateral strategy can raise Arb's payoff to 1.
+
+**Economic interpretation.** After a successful snipe at gap 2, the original response immediately pairs a high fee with a calm market. The revised response allows an upward move. At `GS_2`, waiting leads to `GS_26` and sniping leads to `GS_24`. Both give gap 1 under a high fee, so even an immediate retry fails. LP then offers a low fee with an option hedge at gap 2. Arb can wait at `GS_14` or take one more opportunity at `GS_1` in the new diagram. Taking it leads through gap 0 to the high-fee, gap-1 region. The revised response tolerates an extra successful trade while still preventing repeated exploitation. This conclusion depends on Mkt following its modeled strategy.
 
 A successful [contrastive query](#contrastive-questions) can also avoid the queried state entirely. Inspect the returned automaton before concluding that a policy actually occurs.
 
