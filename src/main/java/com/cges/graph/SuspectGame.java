@@ -85,9 +85,6 @@ public final class SuspectGame<S> {
         assert movesToSuccessors.entries().stream().anyMatch(e -> game.transition(eveState.historyState(), e.getValue())
                         .orElseThrow().destination().equals(e.getKey()));
 
-        // TODO This is somewhat inefficient, but smaller than the subsequent
-        // algorithmic problems
-        // Which set of states can we reach by deviating from the move
         Map<AdamState<S>, Set<EveState<S>>> transitions = new HashMap<>();
         game.transitions(gameState).forEach(proposedTransition -> {
             // Eve proposes this transition -- adam can either comply or change the choice
@@ -98,8 +95,8 @@ public final class SuspectGame<S> {
             assert movesToSuccessors.get(proposedTransition.destination()).contains(proposedMove);
 
             Set<EveState<S>> deviationSuccessors = new HashSet<>();
-            // Check for each successor if we can reach it by a single deviation
-            game.transitions(eveState.historyState()).map(Transition::destination).forEach(alternativeSuccessor -> {
+            // Scan each destination once per proposal, keeping every move that can explain it.
+            movesToSuccessors.keySet().forEach(alternativeSuccessor -> {
                 Set<Move> movesLeadingToAlternative = movesToSuccessors.get(alternativeSuccessor);
                 assert !alternativeSuccessor.equals(proposedTransition.destination())
                                 || movesLeadingToAlternative.contains(proposedMove);
