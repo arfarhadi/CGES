@@ -978,6 +978,38 @@ CGES reported `No equilibrium for this payoff under the restriction` twice. See 
 
 **Step 7 — Can the equilibrium itself keep prescribing the same trade?** In the [automaton before rejection](docs/amm-v6/before-step-7.dot), the prescribed trades at `HS_2` and `HS_3` succeed at gaps 2 and 1 respectively. At `HS_4` the current move switches to `high_delta, up, snipe`. Raising the fee breaks the streak because a gap of 1 no longer suffices. Requiring `low_delta, up, snipe` again would reproduce the same gap-1 situation on the forced path. Arb would succeed forever and Mkt would never move down again. Both outcomes contradict the target payoff. Economically, the model tolerates a finite burst of arbitrage, but this recurring low-fee policy sustains the opportunity even when everyone follows the strategy.
 
+#### A punishment state disappears and returns
+
+**Does CGES remember a requested move while its state is absent?** Yes. In a separate AMM run with payoff **(0, 1, 1)**, two successful cumulative punishment queries removed a state and brought it back with the first requested move. Purple marks the same internal state before and after its absence. Green marks the second query target. Each node shows its ID, game state and **prescribed move** in LP, Mkt, Arb order. Dashed arrows switch Arb's action.
+
+| Stage | Query on the current automaton | Where the first target appears | Its prescribed move |
+| --- | --- | --- | --- |
+| Initial | None | `GS_9` | `(high_option, calm, snipe)` |
+| Q1 | At `GS_9` request `(high_delta, down, snipe)` | Absent from all branches | No reachable prescription |
+| Q2 | At `GS_1` request `(high_option, calm, snipe)` | `GS_10` | **`(high_delta, down, snipe)`** |
+
+**Initial automaton** · [DOT](docs/amm-v6/return-0.dot)
+
+[![Initial port automaton with the first target highlighted at GS_9](docs/amm-v6/return-0.svg)](docs/amm-v6/return-0.svg)
+
+Follow the dashed edge from `HS_0` when Arb waits instead of sniping, then the solid edge from `GS_15`. LP chooses an option hedge at a high fee. The resulting state `GS_9` records `high_option, calm_g1, wait`. Q1 asks what should happen **next** at that state.
+
+**After Q1 — the first target disappears** · [DOT](docs/amm-v6/return-1.dot)
+
+[![Intermediate automaton with the first target absent and the second target GS_1 highlighted](docs/amm-v6/return-1.svg)](docs/amm-v6/return-1.svg)
+
+The same opening deviation now leads through `GS_16` to `GS_1`. LP uses delta hedging instead, so the state records `high_delta, calm_g1, wait`. No node has the original game-state tuple. Q1 remains in the restricted parity game even though its target is unreachable in this port automaton.
+
+**After Q2 — the first target returns** · [DOT](docs/amm-v6/return-2.dot)
+
+[![Final automaton showing the original internal state at GS_10 with the move requested in Q1](docs/amm-v6/return-2.svg)](docs/amm-v6/return-2.svg)
+
+Q2 replaces the proposed `(high_delta, calm, wait)` at the intermediate `GS_1`. The recomputed response follows `HS_0 → GS_31 → GS_10`. Option hedging returns, and the original state now prescribes Q1's move on the solid edge to `GS_29`. Q2's own target disappears. Each restriction applies whenever its internal state is reached.
+
+**How we verified the return.** A local search driver tried pairs of moves using CGES's cumulative restriction and solving routines with the payoff fixed to (0, 1, 1). It compared the original and returned [PriorityState](src/main/java/com/cges/parity/PriorityState.java) objects using Java equality, including the suspect-game state, DPA memory and priority. It also checked the returned strategy's move against Q1. To try these queries interactively, add `--cumulative` to the AMM command above and keep both queries in one session. CGES may select different witnesses, so follow the state labels and paths in your own output.
+
+**Economic interpretation and Nash incentives.** The response to the opening deviation switches from option to delta hedging and back. Once the option-hedged situation returns, Q1 requires a switch to delta hedging with a downward market move and a proposed snipe. The fee remains high at gap 1, so that attempt fails. All three equilibrium loops alternate fees and market directions while Arb waits. LP and Mkt win, and no reachable cycle, including the deviation edges, contains successful arbitrage. Arb cannot improve by deviating repeatedly.
+
 ## Ambiguous Deviation
 
 Can A3 tell who deviated if two different moves lead to the same state?
