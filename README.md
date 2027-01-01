@@ -922,6 +922,42 @@ The query constrains the original pair of history state and NBA state. The new a
 
 **Comparison with cumulative queries.** Independent trials ask whether each change is feasible on its own. Cumulative queries ask whether a new change is compatible with earlier commitments. In the separate session below, the fixed opening makes a particular deviation response unavoidable. Step 4 would let Arb profit repeatedly by deviating, while step 7 would make repeated arbitrage part of the prescribed path. The two rejections show why individually feasible choices cannot be assumed to work together. The sessions used different starting automata, so state IDs are local to each run.
 
+#### When the concurrent-game state disappears
+
+Two of the 267 cases started from the **same equilibrium at (0, 1, 1)**. Each query was independent. We checked every equilibrium and punishment node in each returned automaton. In both cases the entire queried game-state tuple disappeared, even when a node reused the old display ID. The state remains in the underlying game.
+
+**Before both queries** · [Original DOT](docs/amm-v6/independent-011.dot)
+
+Purple marks the two original targets. In each result, green marks the situation reached instead. The middle line of each node gives the game state and the bottom line gives the prescribed move in LP, Mkt, Arb order. Solid arrows follow that move. Dashed arrows switch Arb's action.
+
+[![Shared port automaton highlighting equilibrium state HS_1 and punishment state GS_6](docs/amm-v6/removal-before.svg)](docs/amm-v6/removal-before.svg)
+
+##### Equilibrium query 392 — A different opening
+
+At `HS_1` (`high_delta, down_g0, snipe`), the query asked to replace `(high_delta, up, wait)` with `(high_delta, calm, snipe)`.
+
+**After query 392** · [Returned DOT](docs/amm-v6/solution-1-392.dot)
+
+[![New opening from HS_0 reaches low_delta, up_g0, wait at HS_1](docs/amm-v6/removal-392.svg)](docs/amm-v6/removal-392.svg)
+
+**Why the state disappears.** Follow the first solid arrow from `HS_0`. The opening changes from `(high_delta, down, snipe)` to `(low_delta, up, wait)`. The new `HS_1` therefore records `low_delta, up_g0, wait`. Even if Arb snipes immediately, the dashed arrow leads to `GS_13` with a low fee and an upward move. No later branch recreates the original tuple.
+
+**Economic interpretation.** The original opening includes an unsuccessful arbitrage attempt at gap 0. In the alternative, LP starts with a low fee and Arb waits. LP also keeps fees low throughout the new equilibrium loop. The model thus permits a low-fee path with deterrence, provided the response to deviations still prevents recurring arbitrage. The requested calm-market response is never needed at the original state.
+
+##### Punishment query 348 — A different hedge after deviation
+
+At `GS_6` (`high_option, up_g2, snipe`), the query asked to replace `(high_option, calm, wait)` with `(high_delta, down, snipe)`.
+
+**After query 348** · [Returned DOT](docs/amm-v6/solution-1-348.dot)
+
+[![Unchanged equilibrium path and revised punishment branch reaching GS_13 with a delta hedge](docs/amm-v6/removal-348.svg)](docs/amm-v6/removal-348.svg)
+
+**Why the state disappears.** The equilibrium path stays unchanged. Follow Arb's dashed deviation at `HS_1`, then two solid arrows. The original path is `HS_1 → GS_21 → GS_3 → GS_6`. The new path is `HS_1 → GS_20 → GS_4 → GS_13`. At the last step LP switches from an option to a delta hedge. The alternative route through the waiting loop also uses delta hedging at `GS_22`. Both routes now reach `high_delta, up_g2, snipe` when Arb acts. The new node named `GS_6` records a calm market instead.
+
+**Economic interpretation.** On this branch LP avoids the option premium on the upward move. The high fee and gap 2 still allow a successful trade. After that trade, either Arb action leads from `GS_13` to a high fee at gap 1, where sniping fails. The change affects contingent hedging costs without changing the modeled equilibrium outcome. The model does not price the hedge.
+
+**Why both answers preserve the payoff.** In both equilibrium loops Arb waits, low fees recur, LP uses delta hedging and Mkt moves both up and down. LP and Mkt already win. Checking all cycles, including dashed edges, shows that none contains a successful snipe. Arb therefore cannot obtain infinitely many successes by deviating. Each query constrains the move only if its target is reached, so avoiding that target satisfies the restriction.
+
 #### Two unsuccessful cumulative AMM queries
 
 Both failures below occurred at **(0, 1, 1)** in one session. Run the command above with `--cumulative`. Each row uses the latest successful automaton. A failed query leaves it unchanged. These results depend on the earlier restrictions. They do not establish that either move fails in isolation.
