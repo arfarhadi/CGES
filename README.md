@@ -858,6 +858,28 @@ Before the query, the only punishment states on cycles are `GS_7` and `GS_9`, bo
 
 A successful [contrastive query](#contrastive-questions) can also avoid the queried state entirely. Inspect the returned automaton before concluding that a policy actually occurs.
 
+#### Results of 575 independent AMM queries
+
+**All 575 queries returned a Nash equilibrium with the original payoff.** We used one starting port automaton per payoff and tested all 23 alternatives to the prescribed joint move at each of their 25 states. Every query started from the corresponding original solution. This covers those two automata exhaustively. Other runs can produce different starting strategies and state counts.
+
+| Payoff (Arb, LP, Mkt) | Query | States | Tested | Succeeded | Failed | Game state present | Game state absent |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| (0, 1, 1) | Equilibrium | 5 | 115 | 115 | 0 | 51 | 64 |
+| (0, 1, 1) | Punishment | 16 | 368 | 368 | 0 | 232 | 136 |
+| (1, 1, 1) | Equilibrium | 4 | 92 | 92 | 0 | 25 | 67 |
+| **Total** | | **25** | **575** | **575** | **0** | **308** | **267** |
+
+[All 575 results (CSV)](docs/amm-v6/independent-results.csv) · Starting automata in DOT format for [(0, 1, 1)](docs/amm-v6/independent-011.dot) and [(1, 1, 1)](docs/amm-v6/independent-111.dot). The all-winning profile had no punishment states because no player could improve.
+
+**Why could every restriction be satisfied?** An independent query fixes one move if the queried internal state is reached. CGES can change the rest of the equilibrium path and the responses to deviations. The results show two ways this flexibility matters.
+
+- **Change the continuation.** The initial state cannot be skipped. In all 46 queries at `HS_0`, the returned automaton prescribed the requested opening move. The goals concern recurring or eventual behavior, so a one-off premium or a single successful trade need not change the payoff. CGES found a compatible continuation for every opening tested.
+- **Avoid the situation.** In 267 results (46.4%), the queried concurrent-game state disappeared from the entire automaton, including its punishment branches. The other 308 results contain the same game-state label somewhere. Different internal states can share that label, so this count alone cannot establish that the queried internal state survived or that the requested move was played.
+
+**Economic interpretation.** A liquidity provider can change its opening fee or hedge while preserving the modeled long-run objectives if the other strategies adjust as well. At (0, 1, 1), a response can allow isolated profitable trades as long as Arb cannot force infinitely many. At (1, 1, 1), the frequency of profitable trades can change while all three agents still win. Equal Boolean payoffs say nothing about equal fee income, hedging costs or monetary losses.
+
+**Comparison with cumulative queries.** Independent trials ask whether each change is feasible on its own. Cumulative queries ask whether a new change is compatible with earlier commitments. In the separate session below, the fixed opening makes a particular deviation response unavoidable. Step 4 would let Arb profit repeatedly by deviating, while step 7 would make repeated arbitrage part of the prescribed path. The two rejections show why individually feasible choices cannot be assumed to work together. The sessions used different starting automata, so state IDs are local to each run.
+
 #### Two unsuccessful cumulative AMM queries
 
 Both failures below occurred at **(0, 1, 1)** in one session. Run the command above with `--cumulative`. Each row uses the latest successful automaton. A failed query leaves it unchanged. These results depend on the earlier restrictions. They do not establish that either move fails in isolation.
