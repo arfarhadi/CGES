@@ -1080,6 +1080,40 @@ The equilibrium path stays the same, but the response to a snipe at `HS_1` chang
 
 **Verification and reproducibility.** A local CGES search driver fixed the payoff at (0, 1, 1) and tried punishment queries followed by equilibrium queries on the restricted result. To explore different winning strategies, the driver shuffled vertex numbering before each Oink solve using a Java random generator seeded with 20. This preserves edges, owners and priorities. The driver checked absence across both parts of the intermediate automaton, then used [PriorityState equality](src/main/java/com/cges/parity/PriorityState.java) to compare the suspect-game state, DPA memory and priority of `GS_2` and `GS_34`. It also checked the returned move against Q1. The standard `--cumulative` command may select different strategies and IDs. The linked DOT files record this run.
 
+#### An equilibrium state returns after a punishment query
+
+**A return is possible, but the punishment query does not force it.** In a local CGES run at payoff **(0, 1, 1)**, we varied how the solver breaks ties between equally short paths. After the second cumulative query, CGES selected an equilibrium that visits the original run-graph state and prescribes the move requested in Q1. The default search we tested did not produce this return.
+
+| Stage | Opening at `HS_0` | Situation at `HS_1` | Move prescribed at `HS_1` |
+| --- | --- | --- | --- |
+| Initial | `low_delta, down, snipe` | `low_delta, down_g0, snipe` | `low_delta, down, wait` |
+| After Q1 | `high_delta, down, wait` | `high_delta, down_g0, wait` | `low_delta, down, wait` |
+| After Q2 | `low_delta, down, snipe` | `low_delta, down_g0, snipe` | **`high_delta, up, wait`** |
+
+Purple marks Q1's equilibrium target. Green marks Q2's punishment target. Each node shows the ID, game state and prescribed move in LP, Mkt, Arb order. Solid edges follow the prescription. Dashed edges switch only Arb's action.
+
+**Initial automaton** · [DOT](docs/amm-v6/reverse-0.dot)
+
+[![Initial equilibrium with HS_1 highlighted after a low-fee attempt at gap zero](docs/amm-v6/reverse-0.svg)](docs/amm-v6/reverse-0.svg)
+
+**Q1 (equilibrium)** requests `(high_delta, up, wait)` at the original `HS_1`. CGES chooses a high-fee opening with Arb waiting. The original tuple disappears from every branch. The node still numbered `HS_1` represents a different situation, so Q1 remains stored without constraining this node.
+
+**After Q1** · [DOT](docs/amm-v6/reverse-1.dot)
+
+[![Intermediate automaton with the original target absent and punishment state GS_14 highlighted](docs/amm-v6/reverse-1.svg)](docs/amm-v6/reverse-1.svg)
+
+**Q2 (punishment)** requests `(high_delta, up, wait)` instead of `(high_delta, calm, snipe)` at `GS_14`, reached when Arb snipes at gap 2 under a high fee. Although both queries name the same move, they constrain different states in different graphs.
+
+**After Q2** · [DOT](docs/amm-v6/reverse-2.dot)
+
+[![Final automaton showing the restored equilibrium state HS_1 and punishment response GS_20](docs/amm-v6/reverse-2.svg)](docs/amm-v6/reverse-2.svg)
+
+The original opening returns. Follow the solid edge `HS_1 → HS_2` to see Q1 applied. To see Q2, follow the dashed edge `HS_3 → GS_20` and then the solid edge `GS_20 → GS_15`. Both prescriptions are present in the final strategy.
+
+**Why the payoff survives.** The opening snipe fails at gap 0. On all three equilibrium loops Arb waits, LP alternates fees with delta hedging and Mkt moves both up and down. A deviation at gap 2 can succeed once, but no reachable cycle contains a successful snipe. The revised punishment allows an upward move while retaining the high fee. Arb still cannot profit infinitely often.
+
+**What the experiment establishes.** A local driver used CGES's cumulative restrictions with the payoff fixed to (0, 1, 1). We shuffled successor order in the final shortest-path search of [RunGraphSccSolver](src/main/java/com/cges/algorithm/RunGraphSccSolver.java) using a Java random generator seeded with 42. The repository solver is unchanged. We checked equality of the original and returning history and NBA states, the punishment state across Q2, and both prescribed moves. The initial set and outgoing transitions of all **337 reachable run-graph states** were identical before and after Q2. The intermediate path therefore remained feasible. Tie-breaking selected a different path, and the retained Q1 restriction determined the move on return.
+
 ## Ambiguous Deviation
 
 Can A3 tell who deviated if two different moves lead to the same state?
