@@ -876,6 +876,26 @@ A successful [contrastive query](#contrastive-questions) can also avoid the quer
 - **Change the continuation.** The initial state cannot be skipped. In all 46 queries at `HS_0`, the returned automaton prescribed the requested opening move. The goals concern recurring or eventual behavior, so a one-off premium or a single successful trade need not change the payoff. CGES found a compatible continuation for every opening tested.
 - **Avoid the situation.** In 267 results (46.4%), the queried concurrent-game state disappeared from the entire automaton, including its punishment branches. The other 308 results contain the same game-state label somewhere. Different internal states can share that label, so this count alone cannot establish that the queried internal state survived or that the requested move was played.
 
+##### Did the same internal state prescribe the requested move?
+
+**Yes in 281 of 308 cases (91.2%).** We inspected the original DOT outputs of all 308 queries in which the concurrent-game state remained. In the other 27, the same market situation appeared with different internal memory. No surviving queried state prescribed a different move.
+
+| Payoff | Query | Game state present | Same internal state and requested move | Same internal state but different move | Only other internal states |
+| --- | --- | ---: | ---: | ---: | ---: |
+| (0, 1, 1) | Equilibrium | 51 | 24 | 0 | 27 |
+| (0, 1, 1) | Punishment | 232 | 232 | 0 | 0 |
+| (1, 1, 1) | Equilibrium | 25 | 25 | 0 | 0 |
+| **Total** | | **308** | **281** | **0** | **27** |
+
+[Results for all 308 queries (CSV)](docs/amm-v6/internal-state-results.csv). Each row references the output filename in the 575-query table. A blank new ID means the queried internal state was absent.
+
+**How we checked identity.** We matched full node labels within the same type of state, then compared the prescribed edge (`penwidth=2`) with the requested joint move. We checked label uniqueness separately in CGES for this model and these payoffs.
+
+- For equilibrium states, the history and NBA state distinguished all 337 reachable run-graph states at (0, 1, 1) and all 409 at (1, 1, 1).
+- For punishment states, DOT omits the DPA state. At (0, 1, 1), the game state, suspect set and priority already distinguished all 192 reachable Eve states in the parity game. This shortcut requires a fresh check for other models.
+
+For example, in [solution-1-393.dot](docs/amm-v6/solution-1-393.dot), `HS_1` still displays `high_delta,down_g0,snipe`, just as in the [original automaton](docs/amm-v6/independent-011.dot). Its NBA state changed, so the request for `high_delta, calm, wait` no longer applies there. The new node prescribes `low_delta, down, wait`. A trader observing only the market situation would miss this difference in strategy memory.
+
 **Economic interpretation.** A liquidity provider can change its opening fee or hedge while preserving the modeled long-run objectives if the other strategies adjust as well. At (0, 1, 1), a response can allow isolated profitable trades as long as Arb cannot force infinitely many. At (1, 1, 1), the frequency of profitable trades can change while all three agents still win. Equal Boolean payoffs say nothing about equal fee income, hedging costs or monetary losses.
 
 **Comparison with cumulative queries.** Independent trials ask whether each change is feasible on its own. Cumulative queries ask whether a new change is compatible with earlier commitments. In the separate session below, the fixed opening makes a particular deviation response unavoidable. Step 4 would let Arb profit repeatedly by deviating, while step 7 would make repeated arbitrage part of the prescribed path. The two rejections show why individually feasible choices cannot be assumed to work together. The sessions used different starting automata, so state IDs are local to each run.
