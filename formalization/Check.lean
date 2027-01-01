@@ -1,3 +1,4 @@
+import Complexity
 import Algorithm3
 import Choices
 import Compact
@@ -254,3 +255,22 @@ import Synthesis
 #print axioms CGES.Algorithm3.total_correctness
 #print axioms CGES.Algorithm3.reappears
 #print axioms CGES.Algorithm3.session_valid
+
+#print axioms CGES.Cost.rows
+#print axioms CGES.Cost.runRow
+#print axioms CGES.Cost.portRow
+#print axioms CGES.Cost.portEdges
+#print axioms CGES.Cost.sccBudget
+#print axioms CGES.Cost.projected
+#print axioms CGES.Cost.sessionSpace
+#print axioms CGES.Cost.independentCopy
+#print axioms CGES.Cost.twiceTri
+#print axioms CGES.Cost.copyBudget
+#print axioms CGES.Cost.suspectScans
+#print axioms CGES.Cost.maskCount
+#print axioms CGES.Cost.productCount
+#print axioms CGES.Cost.batches
+#print axioms CGES.Cost.queryTime
+#print axioms CGES.Cost.runGraphSpace
+#print axioms CGES.Cost.payoffBudget
+#print axioms CGES.Cost.fullCopy

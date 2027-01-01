@@ -435,3 +435,15 @@ on success and roll back on failure. retained and reappears use stable
 internal keys. session recurses on a finite list of validated queries,
 assuming a total per-trial solver. Algorithm3Tests.lean uses a small
 synthetic safe graph to test bypass, combined failure and rollback.
+
+## Complexity bounds for the three algorithms
+
+[Complexity.lean](Complexity.lean) proves 18 bounds in the CGES.Cost namespace.
+The default Lake build checks the proofs, and Check.lean reports their axiom dependencies in CI.
+
+- **Synthesis** bounds run graph transitions, mask and product counts, suspect scans, BFS visits, stored cycle entries and payoff batches.
+- **Port automata** bounds the number of emitted ports and two-step paths under a positional response.
+- **Queries** bounds the length of the rule list and the work of copying trial rules. Starting with no rules, the model charges one entry per independent request and at most k(k+1)/2 entries across k cumulative requests. The latter bound is attained when all trials succeed and the entire list is copied.
+
+The bounds count entries and operations under the hypotheses in each theorem.
+Java copies only the affected map. JVM allocation, hashing, translation and external solver runtimes require separate cost estimates.
