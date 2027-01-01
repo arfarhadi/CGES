@@ -14,7 +14,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Automated market making](#automated-market-making) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Complexity](#time-and-space-complexity) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Automated market making](#automated-market-making) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Run CGES in your browser
 
@@ -115,6 +115,38 @@ done
 ```
 
 Lake builds the proof modules. [Check.lean](formalization/Check.lean) prints the axioms used by the selected declarations. Each of the three main theorems should list only `propext`, `Classical.choice` and `Quot.sound`. A dependency on `sorryAx` would indicate an unfinished proof. The final loop runs the examples, including [independent and cumulative query tests](formalization/Algorithm3Tests.lean).
+
+## Time and space complexity
+
+The following bounds describe the default SCC search and the work added by each later stage. They count graph records and operations assuming constant-time indexed access and expected constant-time hashing. [Complexity.lean](formalization/Complexity.lean) proves 18 counting and cost bounds under explicit hypotheses. The Java analysis also depends on how often the code generates successors. JVM allocation and the internal costs of Owl, Oink and Z3 are outside the Lean proofs.
+
+Let `A` be the maximum number of joint moves per state. Write `R, F` for run graph vertices and edges, and `P, E` for parity game vertices and edges.
+
+| Algorithm | Time | Space |
+| --- | --- | --- |
+| Rational synthesis | With `u` unspecified payoffs, CGES tries up to `2^u` assignments. Each attempt includes LTL translation, game construction, parity solving when needed and lasso search. | Shared history and suspect data plus peak working space and any retained solutions. An explicit run graph takes `O(R + F)` records. Java can also retain `O(R²)` cycle entries. |
+| Port automaton | With indexed labels, traversal and output take `O(R + P + E + d + z + L)` for `d` initial deviation links, `z` two-step punishment paths and output length `L`. Java can spend an additional `O((d + z) A n)` checking moves for `n` agents. | At most `R + P` displayed states and `R + d + z` grouped edges. The writer streams the text and keeps the reachable strategy graph, indexes and temporary labels. |
+| Contrastive queries | Both modes reuse the automata and repeat lasso search. A punishment query also scans the parity game and calls Oink again. Successful queries add the cost of port output. | Reuse the base graphs and add search and output workspace. Punishment queries also need `O(P + E)` graph records plus solver workspace. Cumulative rules occupy `O(k)` entries after `k` requests. |
+
+**Synthesis.** With `H` history states, `B` NBA states and at most `b` NBA edges per valuation and source, [the product](formalization/Complexity.lean#L149-L164) has `R ≤ H × B` and `F ≤ R × A × b`. Finding any accepting lasso on an explicit graph takes `O(R + F)` time and `O(R)` auxiliary space. CGES searches for short cycles from multiple accepting roots. [The repeated searches](formalization/Complexity.lean#L39-L45) can expand up to `R²` vertices in total, counting revisits. Each expansion can regenerate successors. [Repeated destination scans](formalization/Complexity.lean#L104-L109) can also cost `O(n A³)` per newly processed suspect state.
+
+**Port automaton.** A positional response selects one proposal per punishment source. Each proposal has at most `A` responses, so [the projection](formalization/Complexity.lean#L26-L54) gives `z ≤ P × A`. The extra Java scan recovers joint-move labels from the original game.
+
+**Queries.** Starting with no rules, the [copying model](formalization/Complexity.lean#L58-L100) counts `k` entries for independent requests and at most `k(k+1)/2` for cumulative requests. [Equality holds](formalization/Complexity.lean#L165) when every request succeeds and the full list is copied. Java copies only the affected map. These counts cover rule copying alone.
+
+### Verify the complexity bounds
+
+The [full verification commands](#check-the-proofs-locally) include these proofs. For a focused check from the repository root with elan installed, run
+
+```sh
+set -e
+cd formalization
+lake build Complexity
+lake env lean Check.lean > axioms.log
+grep 'CGES.Cost\.' axioms.log
+```
+
+Expect 18 declarations in the `CGES.Cost` namespace. None should depend on `sorryAx`. The [Lean workflow](.github/workflows/lean.yml) checks the combined axiom log automatically.
 
 ## Multipunish worked example
 
