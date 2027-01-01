@@ -1010,6 +1010,36 @@ Q2 replaces the proposed `(high_delta, calm, wait)` at the intermediate `GS_1`. 
 
 **Economic interpretation and Nash incentives.** The response to the opening deviation switches from option to delta hedging and back. Once the option-hedged situation returns, Q1 requires a switch to delta hedging with a downward market move and a proposed snipe. The fee remains high at gap 1, so that attempt fails. All three equilibrium loops alternate fees and market directions while Arb waits. LP and Mkt win, and no reachable cycle, including the deviation edges, contains successful arbitrage. Arb cannot improve by deviating repeatedly.
 
+#### An equilibrium state disappears and returns
+
+Two cumulative **equilibrium** queries at payoff **(1, 1, 1)** bring back the original run-graph state with the move requested in Q1. The display ID `HS_2` appears in all three diagrams. Follow the middle line of the node to see which game state it represents. The bottom line is the prescribed **next** move in LP, Mkt, Arb order.
+
+| Stage | Move prescribed at `HS_1` | Game state displayed at `HS_2` | Move prescribed at `HS_2` |
+| --- | --- | --- | --- |
+| Initial | `high_delta, down, snipe` | `high_delta, down_g1, snipe` | `high_delta, calm, snipe` |
+| After Q1 | `high_delta, down, wait` | `high_delta, down_g1, wait` | `high_delta, calm, snipe` |
+| After Q2 | **`high_delta, down, snipe`** | `high_delta, down_g1, snipe` | **`high_option, calm, snipe`** |
+
+**Initial equilibrium** · [DOT](docs/amm-v6/eq-return-0.dot)
+
+[![Initial equilibrium with the purple Q1 target at gap 1 after a snipe](docs/amm-v6/eq-return-0.svg)](docs/amm-v6/eq-return-0.svg)
+
+**Q1 at the original `HS_2`** requests `(high_option, calm, snipe)`. CGES changes the preceding move at `HS_1` so that Arb waits. The original tuple `high_delta, down_g1, snipe` disappears from the whole automaton. The grey node below has a different history state, so Q1 does not constrain its move.
+
+**After Q1** · [DOT](docs/amm-v6/eq-return-1.dot)
+
+[![Intermediate equilibrium with the green Q2 target at HS_1 and a wait instead of a snipe at HS_2](docs/amm-v6/eq-return-1.svg)](docs/amm-v6/eq-return-1.svg)
+
+**Q2 at the intermediate `HS_1`** requests `(high_delta, down, snipe)`. This restores the original approach to the purple state. CGES retains Q1 even while its target is absent. On return, the outgoing move at `HS_2` uses the option hedge requested in Q1. Both restrictions now apply on every traversal of the loop.
+
+**After Q2** · [DOT](docs/amm-v6/eq-return-2.dot)
+
+[![Final equilibrium with Q2 applied at HS_1 and the returning HS_2 prescribing high_option, calm, snipe](docs/amm-v6/eq-return-2.svg)](docs/amm-v6/eq-return-2.svg)
+
+**Why the payoff stays the same.** At gap 1 a high fee prevents a successful snipe, so switching between waiting and trying there does not change Arb's recurring success at gap 2. In the final loop LP pays an option premium precisely on the successful high-fee trade at gap 2. LP still returns to a low fee at gap 0, and Mkt still moves both up and down infinitely often. All three agents meet their Boolean goals, so none can improve by deviating. The hedge changes the premium exposure even though the payoff is unchanged.
+
+**Verification.** A local search driver used CGES's cumulative solver with the payoff fixed to (1, 1, 1). It tried moves only at equilibrium nodes, checked that the original game state was absent after Q1, then compared the original and final [RunState](src/main/java/com/cges/graph/RunGraph.java) by Java equality, including both the history and NBA state. It also checked the prescribed move against Q1. For an interactive run, use `--cumulative` and issue Q1 and Q2 in the same session. The solver may choose another initial equilibrium, so check the state labels before using these IDs.
+
 ## Ambiguous Deviation
 
 Can A3 tell who deviated if two different moves lead to the same state?
