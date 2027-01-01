@@ -894,7 +894,29 @@ A successful [contrastive query](#contrastive-questions) can also avoid the quer
 - For equilibrium states, the history and NBA state distinguished all 337 reachable run-graph states at (0, 1, 1) and all 409 at (1, 1, 1).
 - For punishment states, DOT omits the DPA state. At (0, 1, 1), the game state, suspect set and priority already distinguished all 192 reachable Eve states in the parity game. This shortcut requires a fresh check for other models.
 
-For example, in [solution-1-393.dot](docs/amm-v6/solution-1-393.dot), `HS_1` still displays `high_delta,down_g0,snipe`, just as in the [original automaton](docs/amm-v6/independent-011.dot). Its NBA state changed, so the request for `high_delta, calm, wait` no longer applies there. The new node prescribes `low_delta, down, wait`. A trader observing only the market situation would miss this difference in strategy memory.
+##### Same market state, different NBA memory
+
+In independent query 393 at payoff **(0, 1, 1)**, we asked for `(high_delta, calm, wait)` at the original `HS_1`. CGES found another equilibrium that reaches the same market situation with different memory. The purple nodes show why the requested move does not appear there.
+
+| At the node displayed as `HS_1` | Before | After |
+| --- | --- | --- |
+| Concurrent-game state | `high_delta, down_g0, snipe` | `high_delta, down_g0, snipe` |
+| NBA memory | Formula tracking the remaining objective | Round-robin monitor at index 0, waiting for `Fp0` |
+| Prescribed move (LP, Mkt, Arb) | `high_delta, up, wait` | `low_delta, down, wait` |
+
+Read each node from top to bottom as its display ID, market state and **prescribed move**. Solid arrows follow that move. On dashed arrows only Arb switches between `wait` and `snipe`. Blue and purple nodes form the equilibrium path. Orange nodes show punishment responses.
+
+**Before the query** · [Original DOT](docs/amm-v6/independent-011.dot)
+
+[![Original port automaton with the formula state at HS_1 prescribing high_delta, up, wait](docs/amm-v6/memory-393-before.svg)](docs/amm-v6/memory-393-before.svg)
+
+**After the query** · [Returned DOT](docs/amm-v6/solution-1-393.dot)
+
+[![Returned port automaton with the round-robin state at HS_1 prescribing low_delta, down, wait](docs/amm-v6/memory-393-after.svg)](docs/amm-v6/memory-393-after.svg)
+
+**Why the internal state changes.** Both paths start at the same `HS_0` and take `(high_delta, down, snipe)`. This gives the same market state and residual agent goals. The [run graph](src/main/java/com/cges/graph/RunGraph.java) pairs each safe history transition with every NBA transition enabled by the current state's labels. The nondeterministic Büchi automaton (NBA) can therefore follow two different transitions on this same opening. The original run stays in the formula state. The new run has already entered the monitor that checks recurring obligations in turn.
+
+The query constrains the original pair of history state and NBA state. The new accepting run avoids that pair, even though CGES gives its second node the same display ID. In the new loop `HS_3 → HS_4 → HS_3`, LP keeps fees low, Mkt alternates directions and Arb waits. The strategy preserves the payoff without requiring a calm market at this point.
 
 **Economic interpretation.** A liquidity provider can change its opening fee or hedge while preserving the modeled long-run objectives if the other strategies adjust as well. At (0, 1, 1), a response can allow isolated profitable trades as long as Arb cannot force infinitely many. At (1, 1, 1), the frequency of profitable trades can change while all three agents still win. Equal Boolean payoffs say nothing about equal fee income, hedging costs or monetary losses.
 
