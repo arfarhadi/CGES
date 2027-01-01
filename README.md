@@ -14,7 +14,7 @@ lets you explore alternative moves while keeping the payoff fixed.
 | [Port automata](#port-automata) | What should the agents do during play and after a deviation? | A graph of joint moves and responses |
 | [Contrastive questions](#contrastive-questions) | Could the agents use a different move and keep the same payoff? | An alternative strategy profile or a failed search |
 
-[Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
+[Formal proofs in Lean 4](#formal-proofs-in-lean-4) · [Installation](#installation) · [Multipunish worked example](#multipunish-worked-example) · [PRALINE comparison](#praline-and-cges-on-multipunish) · [EVE comparison](#eve-and-cges-on-multipunish) · [Automated market making](#automated-market-making) · [Ambiguous Deviation](#ambiguous-deviation) · [Command-line options](#command-line-options) · [Research materials](#research-and-presentation-materials)
 
 ## Run CGES in your browser
 
@@ -777,6 +777,61 @@ shortened state labels. Repeated game states on the right can represent
 different automaton states.
 
 </details>
+
+## Automated market making
+
+Can a liquidity provider meet its objective while an arbitrageur repeatedly profits from price gaps? In the [AMM v6 model](data/models/amm-lvr-arb-gap-game-modular.json), **yes**. CGES also finds an equilibrium in which the arbitrageur cannot sustain those opportunities.
+
+This is a qualitative model of exposure to loss-versus-rebalancing (LVR). It tracks a price gap at levels 0, 1 and 2. It does not calculate trading revenue, option prices or monetary losses. The external market acts as a strategic agent, so the results depend on how it responds to deviations.
+
+### Agents and objectives
+
+The liquidity provider (`LP`) chooses a low or high fee and a delta or option hedge. The market (`Mkt`) chooses `up`, `down` or `calm`. The arbitrageur (`Arb`) chooses `snipe` or `wait`. Together they have 24 joint moves per state, giving 1,752 transitions across 73 reachable states.
+
+Let `E = snipe & ((fee_noise & gap1) | (!fee_noise & gap2))` denote a successful arbitrage. The low fee sets `fee_noise`, and the option hedge sets `premium`. Level 2 carries both gap labels. Thus a low fee allows success at either positive gap, while a high fee requires level 2.
+
+| Agent | LTL goal, simplified on reachable states | Interpretation |
+| --- | --- | --- |
+| Arb | `GF E` | Succeed infinitely often. A single profitable deviation is insufficient. |
+| LP | `GF fee_noise ∧ FG (premium → (E ∧ ¬fee_noise)) ∧ FG ¬(snipe ∧ fee_noise ∧ gap2)` | Use low fees infinitely often. Eventually, every option premium must coincide with successful high-fee arbitrage, and low-fee sniping at level 2 must cease. |
+| Mkt | `GF up_move ∧ GF down_move` | Produce both upward and downward moves infinitely often. |
+
+### Two equilibrium payoffs
+
+CGES tested all eight Boolean assignments and [found two feasible payoffs](docs/amm-v6/payoffs.txt). **Payoffs use (Arb, LP, Mkt). Edge labels use (LP, Mkt, Arb).** The diagrams show one strategy per payoff. Blue nodes follow the equilibrium path, orange nodes implement punishment, and dashed edges show deviations. The linked DOT files retain the full internal labels.
+
+#### (0, 1, 1) — Deterring repeated arbitrage
+
+The loop `HS_3 → HS_4 → HS_3` alternates fees and market directions at gap level 2. Why would Arb wait? A switch to `snipe` can succeed immediately, but Mkt then plays `calm` and LP uses high fees. The punishment eventually stays at gap level 1, where even repeated sniping fails. No reachable cycle contains a successful arbitrage. LP and Mkt already achieve their goals on the equilibrium path.
+
+![Port automaton with a two-state equilibrium loop and eight punishment states](docs/amm-v6/011.svg)
+
+[Original DOT for (0, 1, 1)](docs/amm-v6/011.dot)
+
+This particular threat illustrates the difference between Nash and subgame-perfect equilibrium. Once punishment begins, staying calm forever violates Mkt's own goal. Mkt could achieve it by alternating up and down, so the prescribed continuation is not a Nash equilibrium in that subgame.
+
+#### (1, 1, 1) — Allowing repeated arbitrage
+
+The cycle `HS_1 → HS_2 → HS_3 → HS_1` visits gap levels 0, 1 and 2. Arb waits twice and succeeds at level 2 under a high fee. LP returns to a low fee at level 0, and both market directions recur. All three agents win, so none can improve its Boolean payoff by deviating.
+
+![Port automaton with one initial state and a three-state cycle in which all agents win](docs/amm-v6/111.svg)
+
+[Original DOT for (1, 1, 1)](docs/amm-v6/111.dot)
+
+### Reproduce the AMM queries
+
+```bash
+cges --game data/models/amm-lvr-arb-gap-game-modular.json --query amm-results
+```
+
+Use `next` to advance to another payoff. Enter a state ID and choose the number shown for the desired move. These independent trials came from separate runs. Check the payoff, state label and available moves in your session because CGES can return different witnesses and renumber states.
+
+| Question | Observed result |
+| --- | --- |
+| Can LP start with an option hedge at (1, 1, 1)? | Yes. At `HS_0`, changing `(low_delta, up, wait)` to `(low_option, up, wait)` preserves the payoff. A premium in the finite prefix is compatible with the eventual LP condition. [Before](docs/amm-v6/equilibrium-before.dot) · [After](docs/amm-v6/equilibrium-after.dot) |
+| Can the market move up during punishment at (0, 1, 1)? | Yes. At `GS_1` labelled `high_delta,down_g2,snipe`, the proposal changed from `(high_delta, calm, snipe)` to `(high_delta, up, wait)`. The resulting diagram shows the requested move at `GS_2`. This single change does not establish subgame perfection. [Before](docs/amm-v6/punishment-before.dot) · [After](docs/amm-v6/punishment-after.dot) |
+
+A successful [contrastive query](#contrastive-questions) can also avoid the queried state entirely. Inspect the returned automaton before concluding that a policy actually occurs.
 
 ## Ambiguous Deviation
 
